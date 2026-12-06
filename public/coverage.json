@@ -1,0 +1,12 @@
+{
+  "data": [
+    {
+      "region": "Dhaka",
+      "district": "Dhaka",
+      "city": "Dhaka",
+      "covered_area": ["Moulvibazar", "Chawkbazar"],
+      "latitude": 23.71552,
+      "longitude": 90.39827
+    }
+  ]
+}
