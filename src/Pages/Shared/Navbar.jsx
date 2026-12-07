@@ -1,7 +1,20 @@
 
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 import Logo from "../../assets/logo.png"
-const Navbar = () => {
+import useAuth from "../../Hooks/useAuth";
+import userL from "../../assets/user.png";
+function Navbar() {
+  const { user, LogOut } = useAuth();
+  const handleLogout = () => {
+    LogOut()
+      .then(result => {
+        console.log(result.user);
+      })
+      .catch(error => {
+        console.log(error);
+      });
+  };
+
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="navbar-start">
@@ -13,19 +26,18 @@ const Navbar = () => {
             tabIndex={-1}
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
             <li>
-                  <NavLink to="/about">About us</NavLink>
-                </li>
-                <li>
-                  <NavLink to="/faq">FAQ</NavLink>
-                </li>
+              <NavLink to="/about">About us</NavLink>
+            </li>
+            <li>
+              <NavLink to="/faq">FAQ</NavLink>
+            </li>
           </ul>
         </div>
         <NavLink to="/">
           <img
             src={Logo}
             alt="WeBuy Logo"
-            className="h-13 w-50"
-          />
+            className="h-13 w-50" />
         </NavLink>
       </div>
       <div className="navbar-center">
@@ -48,7 +60,7 @@ const Navbar = () => {
       </div>
       <div className="navbar-end hidden lg:flex">
         <ul className="menu menu-horizontal px-1">
-         
+
           <li>
             <details>
               <summary>Info</summary>
@@ -59,17 +71,43 @@ const Navbar = () => {
                 <li>
                   <NavLink to="/faq">FAQ</NavLink>
                 </li>
-                
+
               </ul>
             </details>
           </li>
-        
+
         </ul>
-        <a className="btn">Sign in</a>
+        {user ? (
+          <div className="flex items-center gap-3">
+            {/* User Image */}
+            <div className="w-9 h-9 border-2 border-gray-300 rounded-full overflow-hidden">
+              <img
+                src={user.photoURL ? user.photoURL : userL}
+                className="w-full h-full object-cover" />
+            </div>
+
+
+
+            {/* Logout Button */}
+            <button onClick={handleLogout} className="btn btn-outline">
+              Log Out
+            </button>
+          </div>
+        ) : (
+
+          <div className="flex items-center">
+
+            <Link to="/login" className="btn  text-black ">
+              Log in
+            </Link>
+
+
+          </div>
+        )}
       </div>
 
     </div>
   );
-};
+}
 
 export default Navbar;

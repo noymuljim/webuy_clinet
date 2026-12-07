@@ -4,8 +4,11 @@ import Home from "../Pages/Home/Home";
 import othersLayout from "../layout/othersLayout";
 import About from "../Pages/About/About";
 import FAQ from "../Pages/FAQ/FAQ";
-
+import authLayout from "../layout/authLayout";
+import Login from "../Pages/Auth/Login";
+import Register from "../Pages/Auth/Register";
 export const router = createBrowserRouter([
+  
   {
     path: "/",
    Component: rootlayout,
@@ -14,7 +17,6 @@ export const router = createBrowserRouter([
         index:true,
         Component: Home,
         loader: () => fetch('/public/coverage.json').then(res => res.json())
-
     }
    ]
   },
@@ -22,7 +24,6 @@ export const router = createBrowserRouter([
     path: '/',
     Component: othersLayout,
     children: [
-   
       {
         path: '/about',
         element: <About></About>
@@ -31,6 +32,20 @@ export const router = createBrowserRouter([
         path: '/faq',
         element: <FAQ></FAQ>
       },
+    ]
+  },
+  {
+    path: '/',
+    Component: authLayout,
+    children: [
+      {
+        path: 'login',
+        Component: Login
+      },
+      {
+        path: 'register',
+        Component: Register
+      }
     ]
   },
 ]);
