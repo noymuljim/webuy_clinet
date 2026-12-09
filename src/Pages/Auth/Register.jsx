@@ -1,68 +1,170 @@
 import { useForm } from "react-hook-form";
 import useAuth from "../../Hooks/useAuth";
+import axios from "axios";
+import { Link, useLocation } from "react-router";
+import rimg from "../../assets/reg.jpeg";
 
 const Register = () => {
     const { register, handleSubmit, formState: { errors } } = useForm();
-
-    const { registerUser } = useAuth()
+    const { registerUser, updateUserProfile } = useAuth();
+    const location = useLocation();
 
     const handleRegister = (data) => {
+        const profileImage = data.photo[0];
+
         registerUser(data.email, data.password)
             .then(result => {
                 console.log(result.user);
+
+                const formData = new FormData();
+                formData.append('image', profileImage);
+
+                const imgAiPIurl = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_host_key}`;
+
+                axios.post(imgAiPIurl, formData).then(res => {
+                    console.log('after img upld', res.data.data.url);
+
+                    const userProfile = {
+                        displayName: data.name,
+                        photoURL: res.data.data.url
+                    };
+
+                    updateUserProfile(userProfile)
+                        .then(() => {
+                            console.log('user profile updated');
+                        })
+                        .catch(err => {
+                            console.log(err);
+                        });
+                });
             })
             .catch(error => {
-                console.log(error)
-            })
-      
-    }
+                console.log(error);
+            });
+    };
+
     return (
-        <div>
+        <div className="min-h-screen flex flex-col lg:flex-row bg-[#4f46e5] lg:bg-white font-sans">
+            {/* Left / Top Gradient Brand Panel */}
+            <div>
+                <img className="max-h-screen" src={rimg} alt="" />
+            </div>
 
-            <form onSubmit={handleSubmit(handleRegister)}>
-                <div className="hero bg-base-200 min-h-screen">
-                    <div className="hero-content flex-col lg:flex-row-reverse">
-                        <div className="text-center lg:text-left">
-                            <h1 className="text-5xl font-bold">Register now!</h1>
-                            <p className="py-6">
-                                Provident cupiditate voluptatem et in. Quaerat fugiat ut assumenda excepturi exercitationem
-                                quasi. In deleniti eaque aut repudiandae et a id nisi.
-                            </p>
+            {/* Right / Bottom Registration Form Card (Rounded top corners on mobile) */}
+            <div className="relative flex-1 flex flex-col justify-center items-center px-6 py-8 sm:py-10 lg:px-16 bg-white rounded-t-3xl lg:rounded-none -mt-6 lg:mt-0 shadow-[0_-8px_25px_rgba(0,0,0,0.08)] lg:shadow-none z-20 overflow-hidden">
+
+
+
+                {/* Form Container */}
+                <div className="w-full max-w-md z-10">
+                    <h1 className="text-2xl lg:text-3xl font-bold text-[#3730a3] text-center mb-6 lg:mb-8">
+                        Create new account
+                    </h1>
+
+                    <form onSubmit={handleSubmit(handleRegister)} className="space-y-4">
+                        {/* Name */}
+                        <div>
+                            <label className="block text-xs font-medium text-gray-500 mb-1">
+                                Name
+                            </label>
+                            <input
+                                type="text"
+                                {...register('name', { required: true })}
+                                placeholder="Enter your name"
+                                className="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-lg lg:rounded focus:outline-none focus:border-[#4f46e5] focus:ring-1 focus:ring-[#4f46e5] transition"
+                            />
+                            {errors.name?.type === 'required' && (
+                                <p className="text-red-500 text-xs mt-1">Name is required</p>
+                            )}
                         </div>
-                        <div className="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
-                            <div className="card-body">
-                                <fieldset className="fieldset">
-                                    <label className="label">Email</label>
-                                    <input type="email" {...register('email', { required: true })} className="input" placeholder="Email" />
-                                    {errors.email?.type === 'required' &&
-                                        <p className='text-red-500'>Email required</p>}
 
-                                    <label className="label">Password</label>
-                                    <input type="password" {...register('password', {
-                                        required: true, minLength: 6
-                                        , pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/
-
-                                    })} className="input" placeholder="Password" />
-                                    {
-                                        errors.password?.type === 'required' &&
-                                        <p>pass required</p>
-                                    }
-                                    {
-                                        errors.password?.type === 'pattern' &&
-                                        <p>must have 1 uppercase letter 1 lowercase letter
-                                            1 number 1 special</p>
-                                    }
-                                    {
-                                        errors.password?.type === 'minLength' &&
-                                        <p>pass need 6 char or more</p>
-                                    }
-                                    <button className="btn btn-neutral mt-4">Register</button>
-                                </fieldset>
-                            </div>
+                        {/* Email Address */}
+                        <div>
+                            <label className="block text-xs font-medium text-gray-500 mb-1">
+                                Email Address
+                            </label>
+                            <input
+                                type="email"
+                                {...register('email', { required: true })}
+                                placeholder="Enter your email"
+                                className="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-lg lg:rounded focus:outline-none focus:border-[#4f46e5] focus:ring-1 focus:ring-[#4f46e5] transition"
+                            />
+                            {errors.email?.type === 'required' && (
+                                <p className="text-red-500 text-xs mt-1">Email is required</p>
+                            )}
                         </div>
-                    </div>
+
+                        {/* Password */}
+                        <div>
+                            <label className="block text-xs font-medium text-gray-500 mb-1">
+                                Password
+                            </label>
+                            <input
+                                type="password"
+                                {...register('password', {
+                                    required: true,
+                                    minLength: 6,
+                                    pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/
+                                })}
+                                placeholder="Enter your password"
+                                className="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-lg lg:rounded focus:outline-none focus:border-[#4f46e5] focus:ring-1 focus:ring-[#4f46e5] transition"
+                            />
+                            {errors.password?.type === 'required' && (
+                                <p className="text-red-500 text-xs mt-1">Password is required</p>
+                            )}
+                            {errors.password?.type === 'minLength' && (
+                                <p className="text-red-500 text-xs mt-1">Password needs 6 characters or more</p>
+                            )}
+                            {errors.password?.type === 'pattern' && (
+                                <p className="text-red-500 text-xs mt-1">
+                                    Must include 1 uppercase, 1 lowercase, 1 number, and 1 special character
+                                </p>
+                            )}
+                        </div>
+
+                        {/* Profile Photo */}
+                        <div>
+                            <label className="block text-xs font-medium text-gray-500 mb-1">
+                                Profile Photo
+                            </label>
+                            <input
+                                type="file"
+                                accept="image/*"
+                                {...register('photo', { required: true })}
+                                className="w-full text-xs text-gray-500 border border-gray-300 rounded-lg lg:rounded cursor-pointer bg-white
+                                file:mr-3 file:py-2.5 file:px-4 file:border-0 file:text-xs file:font-semibold
+                                file:bg-indigo-50 file:text-[#4f46e5] hover:file:bg-indigo-100 transition"
+                            />
+                            {errors.photo?.type === 'required' && (
+                                <p className="text-red-500 text-xs mt-1">Profile photo is required</p>
+                            )}
+                        </div>
+
+                        {/* Submit Button */}
+                        <div className="pt-3 flex justify-center">
+                            <button
+                                type="submit"
+                                className="w-full sm:w-48 py-3 lg:py-2.5 px-6 bg-[#6366f1] lg:bg-[#93c5fd] hover:bg-[#4f46e5] lg:hover:bg-[#60a5fa] active:bg-[#3b82f6] text-white text-xs font-bold uppercase tracking-wider rounded-lg lg:rounded shadow-sm transition cursor-pointer"
+                            >
+                                SIGN UP
+                            </button>
+                        </div>
+                    </form>
+
+                    
+
+                    <p className="text-center text-sm text-gray-700 font-medium mt-5 lg:mt-6">
+                        Already registered?{" "}
+                        <Link
+                            state={location.state}
+                            to="/login"
+                            className="font-semibold text-[#4f46e5] underline hover:text-indigo-800 transition"
+                        >
+                            Login
+                        </Link>
+                    </p>
                 </div>
-            </form>
+            </div>
         </div>
     );
 };

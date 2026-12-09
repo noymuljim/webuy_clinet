@@ -1,10 +1,11 @@
 
 import { Link, NavLink } from "react-router";
 import Logo from "../../assets/logo.png"
-import useAuth from "../../Hooks/useAuth";
 import userL from "../../assets/user.png";
+import useAuth from "../../Hooks/useAuth";
 function Navbar() {
-  const { user, LogOut } = useAuth();
+ const { user,LogOut } = useAuth();  
+ 
   const handleLogout = () => {
     LogOut()
       .then(result => {

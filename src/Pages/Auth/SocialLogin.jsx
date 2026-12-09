@@ -1,11 +1,16 @@
+import { useLocation, useNavigate } from "react-router";
 import useAuth from "../../Hooks/useAuth";
 
 const SocialLogin = () => {
+    const location=useLocation();
+        const navigate=useNavigate()
+
         const { Google } = useAuth();
         const handleGoogleSignIn=()=>{
             Google()
             .then(result=>{
                 console.log(result.user)
+                 navigate(location.state || '/')
             })
             .catch(error => {
                 console.log(error)
