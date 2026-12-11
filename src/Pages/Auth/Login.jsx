@@ -8,6 +8,7 @@ const Login = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const { signInUser } = useAuth();
+
   const {
     register,
     handleSubmit,
@@ -35,7 +36,7 @@ const Login = () => {
             <div className="flex py-5 justify-center">
               <img className="h-[50px] w-[200px] " src={img2} alt="" />
             </div>
-            <h1 className="text-2xl lg:text-3xl font-bold text-[#3730a3]">
+            <h1 className="text-2xl lg:text-3xl font-bold text-[#3DA25E]">
               Welcome back
             </h1>
             <p className="text-xs sm:text-sm text-gray-500 mt-1.5">
@@ -94,7 +95,7 @@ const Login = () => {
             <div className="pt-2 flex justify-center">
               <button
                 type="submit"
-                className="w-full sm:w-48 py-3 lg:py-2.5 px-6 bg-[#4f46e5] hover:bg-[#4338ca] active:bg-[#3730a3] text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-sm transition cursor-pointer"
+                className="w-full sm:w-48 py-3 lg:py-2.5 px-6 bg-[#3DA25E] hover:bg-[#197838] text-white text-xs font-bold uppercase tracking-wider rounded-lg shadow-sm transition cursor-pointer"
               >
                 LOGIN
               </button>

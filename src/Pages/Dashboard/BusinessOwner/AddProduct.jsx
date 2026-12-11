@@ -1,0 +1,366 @@
+
+import { useForm } from "react-hook-form";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import Swal from "sweetalert2";
+import useAxiosSecure from "../../../Hooks/useAxiosSecure";
+
+const categories = [
+    "Combo",
+    "Household Items",
+    "Popular",
+    "Seeds",
+    "Nuts",
+    "Dates",
+    "Cook",
+    "Wholesale",
+    "Others",
+];
+
+const AddProduct = () => {
+    const [loading, setLoading] = useState(false);
+    const [previewUrl, setPreviewUrl] = useState(null);
+
+    const axiosSecure = useAxiosSecure();
+
+    const {
+        register,
+        handleSubmit,
+        reset,
+        watch,
+        setValue,
+        formState: { errors },
+    } = useForm();
+
+    const watchedPhoto = watch("photo");
+
+    // Generate instant local preview
+    useEffect(() => {
+        if (watchedPhoto && watchedPhoto.length > 0) {
+            const file = watchedPhoto[0];
+            const objectUrl = URL.createObjectURL(file);
+
+            setPreviewUrl(objectUrl);
+
+            return () => URL.revokeObjectURL(objectUrl);
+        } else {
+            setPreviewUrl(null);
+        }
+    }, [watchedPhoto]);
+
+    // Remove selected photo
+    const handleClearPhoto = () => {
+        setValue("photo", null, {
+            shouldValidate: true,
+            shouldDirty: true,
+        });
+
+        setPreviewUrl(null);
+    };
+
+    // Add Product
+    const handleAdd = (data) => {
+        setLoading(true);
+
+        const productImage = data.photo[0];
+
+        const formData = new FormData();
+        formData.append("image", productImage);
+
+        const imgBBApiUrl = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_host_key}`;
+
+        // Upload image to ImgBB
+        axios
+            .post(imgBBApiUrl, formData)
+            .then((imageResponse) => {
+                if (imageResponse.data.success) {
+                    const photoURL = imageResponse.data.data.url;
+
+                    // Prepare product data
+                    const productData = {
+                        name: data.name.trim(),
+                        price: Number(data.price),
+                        categories: data.categories,
+                        photo: photoURL,
+                    };
+
+                    // Save product to MongoDB
+                    return axiosSecure.post("/product", productData);
+                }
+
+                throw new Error("Image upload failed");
+            })
+            .then((res) => {
+                if (res?.data?.insertedId) {
+                    Swal.fire({
+                        icon: "success",
+                        title: "Product Added!",
+                        text: "Product added successfully.",
+                        showConfirmButton: false,
+                        timer: 2500,
+                    });
+
+                    reset();
+                    setPreviewUrl(null);
+                }
+            })
+            .catch((error) => {
+                console.error("Product upload failed:", error);
+
+                Swal.fire({
+                    icon: "error",
+                    title: "Upload Failed!",
+                    text: "Something went wrong. Please try again.",
+                });
+            })
+            .finally(() => {
+                setLoading(false);
+            });
+    };
+
+    return (
+        <section className="min-h-screen bg-slate-50/70 py-8 px-4 sm:px-6 lg:px-8 font-sans">
+            <div className="max-w-5xl mx-auto">
+
+                {/* Page Header */}
+                <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                    <div>
+                        <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#3DA25E] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mb-1.5">
+                            Store Inventory
+                        </span>
+
+                        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+                            Add Grocery Product
+                        </h1>
+
+                        <p className="text-sm text-slate-500 mt-0.5">
+                            Publish fresh items, pantry staples, or wholesale packs to your storefront.
+                        </p>
+                    </div>
+                </div>
+
+                {/* Main Form */}
+                <form
+                    onSubmit={handleSubmit(handleAdd)}
+                    className="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden"
+                >
+                    <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
+
+                        {/* Left Column */}
+                        <div className="lg:col-span-7 p-6 sm:p-8 space-y-6">
+
+                            {/* Name & Price */}
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+                                {/* Product Name */}
+                                <div className="sm:col-span-2">
+                                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                                        Product Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        {...register("name", {
+                                            required: "Product name is required",
+                                            validate: (value) =>
+                                                value.trim().length > 0 ||
+                                                "Product name cannot be empty",
+                                        })}
+                                        placeholder="e.g. Premium Medjool Dates 500g"
+                                        className="w-full px-3.5 py-2.5 text-sm text-slate-800 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#3DA25E] focus:ring-2 focus:ring-[#3DA25E]/15 transition"
+                                    />
+
+                                    {errors.name && (
+                                        <p className="text-red-500 text-xs mt-1.5">
+                                            {errors.name.message}
+                                        </p>
+                                    )}
+                                </div>
+
+                                {/* Product Price */}
+                                <div>
+                                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                                        Price (BDT)
+                                    </label>
+
+                                    <div className="relative">
+                                        <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-sm font-semibold text-slate-400 pointer-events-none">
+                                            ৳
+                                        </span>
+
+                                        <input
+                                            type="number"
+                                            step="any"
+                                            {...register("price", {
+                                                required: "Price is required",
+                                                min: {
+                                                    value: 1,
+                                                    message: "Price must be greater than 0",
+                                                },
+                                                valueAsNumber: true,
+                                            })}
+                                            placeholder="0.00"
+                                            className="w-full pl-8 pr-3.5 py-2.5 text-sm text-slate-800 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#3DA25E] focus:ring-2 focus:ring-[#3DA25E]/15 transition"
+                                        />
+                                    </div>
+
+                                    {errors.price && (
+                                        <p className="text-red-500 text-xs mt-1.5">
+                                            {errors.price.message}
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+
+                            {/* Product Categories */}
+                            <div>
+                                <div className="flex items-center justify-between mb-2.5">
+                                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                                        Select Product Categories
+                                    </label>
+
+                                    <span className="text-xs text-slate-400">
+                                        Choose multiple sections
+                                    </span>
+                                </div>
+
+                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                                    {categories.map((category) => (
+                                        <label
+                                            key={category}
+                                            className="group flex items-center gap-2.5 p-3 border border-slate-200 rounded-xl cursor-pointer bg-white hover:border-[#3DA25E]/60 hover:bg-slate-50/60 has-[:checked]:border-[#3DA25E] has-[:checked]:bg-emerald-50/60 has-[:checked]:shadow-2xs transition-all"
+                                        >
+                                            <input
+                                                type="checkbox"
+                                                value={category}
+                                                {...register("categories", {
+                                                    validate: (value) =>
+                                                        value?.length > 0 ||
+                                                        "Please select at least one category",
+                                                })}
+                                                className="checkbox checkbox-success checkbox-xs shrink-0"
+                                            />
+
+                                            <span className="text-xs sm:text-sm font-medium text-slate-700 group-has-[:checked]:text-[#197838] group-has-[:checked]:font-semibold truncate">
+                                                {category}
+                                            </span>
+                                        </label>
+                                    ))}
+                                </div>
+
+                                {errors.categories && (
+                                    <p className="text-red-500 text-xs mt-1.5">
+                                        {errors.categories.message}
+                                    </p>
+                                )}
+                            </div>
+                        </div>
+
+                        {/* Right Column: Image Upload */}
+                        <div className="lg:col-span-5 p-6 sm:p-8 bg-slate-50/40 flex flex-col justify-between">
+
+                            <div>
+                                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-2">
+                                    Product Photo
+                                </label>
+
+                                {/* Image Preview */}
+                                <div className="relative w-full aspect-square max-h-64 rounded-2xl border-2 border-dashed border-slate-300 bg-white flex flex-col items-center justify-center overflow-hidden p-3 transition hover:border-[#3DA25E]/70">
+
+                                    {previewUrl ? (
+                                        <>
+                                            <img
+                                                src={previewUrl}
+                                                alt="Selected product preview"
+                                                className="w-full h-full object-contain rounded-xl"
+                                            />
+
+                                            <button
+                                                type="button"
+                                                onClick={handleClearPhoto}
+                                                className="absolute top-2.5 right-2.5 px-2.5 py-1 text-[11px] font-semibold bg-white/95 text-red-600 border border-slate-200 rounded-lg shadow-xs hover:bg-red-50 transition cursor-pointer"
+                                            >
+                                                Remove
+                                            </button>
+                                        </>
+                                    ) : (
+                                        <div className="text-center px-4">
+                                            <div className="w-11 h-11 mx-auto mb-2.5 rounded-full bg-emerald-50 text-[#3DA25E] flex items-center justify-center">
+                                                <svg
+                                                    className="w-5 h-5"
+                                                    fill="none"
+                                                    stroke="currentColor"
+                                                    strokeWidth="2"
+                                                    viewBox="0 0 24 24"
+                                                >
+                                                    <path
+                                                        strokeLinecap="round"
+                                                        strokeLinejoin="round"
+                                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
+                                                    />
+                                                </svg>
+                                            </div>
+
+                                            <p className="text-xs font-medium text-slate-700">
+                                                Choose a clear product photo
+                                            </p>
+
+                                            <p className="text-[11px] text-slate-400 mt-1">
+                                                PNG, JPG, or WEBP up to 5 MB
+                                            </p>
+                                        </div>
+                                    )}
+                                </div>
+
+                                {/* File Input */}
+                                <div className="mt-3.5">
+                                    <input
+                                        type="file"
+                                        accept="image/*"
+                                        {...register("photo", {
+                                            required: "Product photo is required",
+                                            validate: {
+                                                fileSize: (files) =>
+                                                    files?.[0]?.size <= 5 * 1024 * 1024 ||
+                                                    "Image must be smaller than 5 MB",
+                                            },
+                                        })}
+                                        className="w-full text-xs text-slate-600 border border-slate-300 rounded-xl cursor-pointer bg-white
+                                        file:mr-3 file:py-2.5 file:px-4 file:border-0 file:text-xs file:font-semibold
+                                        file:bg-emerald-50 file:text-[#197838] hover:file:bg-emerald-100 transition"
+                                    />
+
+                                    {errors.photo && (
+                                        <p className="text-red-500 text-xs mt-1.5">
+                                            {errors.photo.message}
+                                        </p>
+                                    )}
+                                </div>
+                            </div>
+
+                            {/* Submit Button */}
+                            <div className="pt-6 mt-6 border-t border-slate-200/70">
+                                <button
+                                    type="submit"
+                                    disabled={loading}
+                                    className="w-full py-3 px-6 bg-[#3DA25E] hover:bg-[#197838] active:scale-[0.99] text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
+                                >
+                                    {loading ? (
+                                        <>
+                                            <span className="loading loading-spinner loading-xs"></span>
+                                            <span>Uploading Product...</span>
+                                        </>
+                                    ) : (
+                                        <span>Publish Product</span>
+                                    )}
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    );
+};
+
+export default AddProduct;

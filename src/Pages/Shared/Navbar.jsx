@@ -4,8 +4,9 @@ import Logo from "../../assets/logo.png"
 import userL from "../../assets/user.png";
 import useAuth from "../../Hooks/useAuth";
 function Navbar() {
- const { user,LogOut } = useAuth();  
- 
+  const { user, LogOut } = useAuth();
+
+
   const handleLogout = () => {
     LogOut()
       .then(result => {
@@ -15,6 +16,21 @@ function Navbar() {
         console.log(error);
       });
   };
+
+
+  const links = (
+    <>
+      {/* <li>
+      <NavLink to="/dashboard">Dashboard</NavLink>
+    </li> */}
+      <li>
+        <NavLink to="/about">About us</NavLink>
+      </li>
+      <li>
+        <NavLink to="/faq">FAQ</NavLink>
+      </li>
+    </>
+  );
 
   return (
     <div className="navbar bg-base-100 shadow-sm">
@@ -26,12 +42,9 @@ function Navbar() {
           <ul
             tabIndex={-1}
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-            <li>
-              <NavLink to="/about">About us</NavLink>
-            </li>
-            <li>
-              <NavLink to="/faq">FAQ</NavLink>
-            </li>
+            {links}
+
+            {/*  */}
           </ul>
         </div>
         <NavLink to="/">
@@ -60,19 +73,26 @@ function Navbar() {
 
       </div>
       <div className="navbar-end hidden lg:flex">
+      
         <ul className="menu menu-horizontal px-1">
+<div>
+              {
+                user && <>
+                  <li><NavLink to="/dashboard/addProduct" className="btn btn-secondary 
+				rounded-full ">Dashboard</NavLink>
+                  </li>
 
+                </>
+              }
+            </div>
           <li>
+            
             <details>
               <summary>Info</summary>
               <ul className="p-2 bg-base-100 w-40 z-1">
-                <li>
-                  <NavLink to="/about">About us</NavLink>
-                </li>
-                <li>
-                  <NavLink to="/faq">FAQ</NavLink>
-                </li>
 
+
+                {links}
               </ul>
             </details>
           </li>

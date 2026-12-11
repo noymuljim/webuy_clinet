@@ -7,6 +7,10 @@ import FAQ from "../Pages/FAQ/FAQ";
 import authLayout from "../layout/authLayout";
 import Login from "../Pages/Auth/Login";
 import Register from "../Pages/Auth/Register";
+import DashboardLayout from "../layout/DashboardLayout";
+import DashboardHome from "../Pages/Dashboard/DashboardHome/DashboardHome";
+import PrivateRoute from "../Pages/PrivateRoute/PrivateRoute";
+import AddProduct from "../Pages/Dashboard/BusinessOwner/AddProduct";
 export const router = createBrowserRouter([
   
   {
@@ -48,4 +52,19 @@ export const router = createBrowserRouter([
       }
     ]
   },
+  {
+    path: 'dashboard',
+     element: <PrivateRoute><DashboardLayout></DashboardLayout></PrivateRoute>, 
+    children: [
+      {
+        index: true,
+        Component: DashboardHome,
+      },
+      {
+        path:'AddProduct',
+        Component:AddProduct
+      }
+    ]
+  },
 ]);
+

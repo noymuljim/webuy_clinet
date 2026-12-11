@@ -3,6 +3,7 @@ import useAuth from "../../Hooks/useAuth";
 import axios from "axios";
 import { Link, useLocation } from "react-router";
 import rimg from "../../assets/reg.jpeg";
+import SocialLogin from "./SocialLogin";
 
 const Register = () => {
     const { register, handleSubmit, formState: { errors } } = useForm();
@@ -57,7 +58,7 @@ const Register = () => {
 
                 {/* Form Container */}
                 <div className="w-full max-w-md z-10">
-                    <h1 className="text-2xl lg:text-3xl font-bold text-[#3730a3] text-center mb-6 lg:mb-8">
+                    <h1 className="text-2xl lg:text-3xl font-bold text-[#3DA25E] text-center mb-6 lg:mb-8">
                         Create new account
                     </h1>
 
@@ -144,13 +145,24 @@ const Register = () => {
                         <div className="pt-3 flex justify-center">
                             <button
                                 type="submit"
-                                className="w-full sm:w-48 py-3 lg:py-2.5 px-6 bg-[#6366f1] lg:bg-[#93c5fd] hover:bg-[#4f46e5] lg:hover:bg-[#60a5fa] active:bg-[#3b82f6] text-white text-xs font-bold uppercase tracking-wider rounded-lg lg:rounded shadow-sm transition cursor-pointer"
+                                className="w-full sm:w-48 py-3 lg:py-2.5 px-6 bg-[#3DA25E] lg:bg-[#128137] hover:bg-[#3DA25E] lg:hover:bg-[#3DA25E]  text-white text-xs font-bold uppercase tracking-wider rounded-lg lg:rounded shadow-sm transition cursor-pointer"
                             >
                                 SIGN UP
                             </button>
                         </div>
                     </form>
 
+  <div className="relative flex py-5 items-center">
+            <div className="flex-grow border-t border-gray-200"></div>
+            <span className="flex-shrink mx-3 text-xs uppercase text-gray-400 font-medium">
+              or 
+            </span>
+            <div className="flex-grow border-t border-gray-200"></div>
+          </div>
+
+          <div className="flex justify-center">
+            <SocialLogin />
+          </div>
                     
 
                     <p className="text-center text-sm text-gray-700 font-medium mt-5 lg:mt-6">

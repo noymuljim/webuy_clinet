@@ -8,9 +8,10 @@ const provider = new GoogleAuthProvider();
 
    const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
-    const Google=(auth)=>{
-        signInWithPopup(auth,provider)
-    }
+   
+    const Google = () => {
+    return signInWithPopup(auth, provider);
+};
      const registerUser=(email, password)=>{
          setLoading(true)
         return createUserWithEmailAndPassword(auth, email, password)

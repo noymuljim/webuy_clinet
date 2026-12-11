@@ -10,9 +10,11 @@
   default: true;
   color-scheme: light;
 
-  --color-primary: #f59e0b;   
-  --color-secondary: #000000; 
+--color-primary: #3DA25E;   
+--color-secondary: #1EADCF; 
+
 }
+
 body {
    font-family: "Manrope", sans-serif;
   font-optical-sizing: auto;
