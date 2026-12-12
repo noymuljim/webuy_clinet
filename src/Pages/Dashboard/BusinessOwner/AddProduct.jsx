@@ -1,4 +1,3 @@
-
 import { useForm } from "react-hook-form";
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -30,22 +29,30 @@ const AddProduct = () => {
         watch,
         setValue,
         formState: { errors },
-    } = useForm();
+    } = useForm({
+        defaultValues: {
+            name: "",
+            price: "",
+            categories: [],
+            photo: null,
+        },
+    });
 
     const watchedPhoto = watch("photo");
+    const watchedName = watch("name");
+    const watchedPrice = watch("price");
+    const watchedCategories = watch("categories") || [];
 
     // Generate instant local preview
     useEffect(() => {
         if (watchedPhoto && watchedPhoto.length > 0) {
             const file = watchedPhoto[0];
             const objectUrl = URL.createObjectURL(file);
-
             setPreviewUrl(objectUrl);
 
             return () => URL.revokeObjectURL(objectUrl);
-        } else {
-            setPreviewUrl(null);
         }
+        setPreviewUrl(null);
     }, [watchedPhoto]);
 
     // Remove selected photo
@@ -54,8 +61,15 @@ const AddProduct = () => {
             shouldValidate: true,
             shouldDirty: true,
         });
-
         setPreviewUrl(null);
+    };
+
+    // Clear selected categories
+    const handleClearCategories = () => {
+        setValue("categories", [], {
+            shouldValidate: true,
+            shouldDirty: true,
+        });
     };
 
     // Add Product
@@ -63,20 +77,17 @@ const AddProduct = () => {
         setLoading(true);
 
         const productImage = data.photo[0];
-
         const formData = new FormData();
         formData.append("image", productImage);
 
         const imgBBApiUrl = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_host_key}`;
 
-        // Upload image to ImgBB
         axios
             .post(imgBBApiUrl, formData)
             .then((imageResponse) => {
                 if (imageResponse.data.success) {
                     const photoURL = imageResponse.data.data.url;
 
-                    // Prepare product data
                     const productData = {
                         name: data.name.trim(),
                         price: Number(data.price),
@@ -84,7 +95,6 @@ const AddProduct = () => {
                         photo: photoURL,
                     };
 
-                    // Save product to MongoDB
                     return axiosSecure.post("/product", productData);
                 }
 
@@ -119,22 +129,22 @@ const AddProduct = () => {
     };
 
     return (
-        <section className="min-h-screen bg-slate-50/70 py-8 px-4 sm:px-6 lg:px-8 font-sans">
+        <section className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50/80 py-8 px-4 sm:px-6 lg:px-8 font-sans">
             <div className="max-w-5xl mx-auto">
-
                 {/* Page Header */}
-                <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                     <div>
-                        <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#3DA25E] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full mb-1.5">
-                            Store Inventory
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#197838] bg-emerald-50 border border-emerald-200/80 px-3 py-1 rounded-full mb-2">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#3DA25E]" />
+                            Merchant Inventory
                         </span>
 
                         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
                             Add Grocery Product
                         </h1>
 
-                        <p className="text-sm text-slate-500 mt-0.5">
-                            Publish fresh items, pantry staples, or wholesale packs to your storefront.
+                        <p className="text-sm text-slate-500 mt-1">
+                            Create a new listing, assign matching store sections, and preview your product card.
                         </p>
                     </div>
                 </div>
@@ -142,19 +152,16 @@ const AddProduct = () => {
                 {/* Main Form */}
                 <form
                     onSubmit={handleSubmit(handleAdd)}
-                    className="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden"
+                    className="bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden"
                 >
                     <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-100">
-
-                        {/* Left Column */}
+                        {/* Left Column: Product Details & Categories */}
                         <div className="lg:col-span-7 p-6 sm:p-8 space-y-6">
-
                             {/* Name & Price */}
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-
                                 {/* Product Name */}
                                 <div className="sm:col-span-2">
-                                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
                                         Product Name
                                     </label>
 
@@ -167,11 +174,11 @@ const AddProduct = () => {
                                                 "Product name cannot be empty",
                                         })}
                                         placeholder="e.g. Premium Medjool Dates 500g"
-                                        className="w-full px-3.5 py-2.5 text-sm text-slate-800 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#3DA25E] focus:ring-2 focus:ring-[#3DA25E]/15 transition"
+                                        className="w-full px-3.5 py-2.5 text-sm text-slate-800 bg-slate-50/40 focus:bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#3DA25E] focus:ring-4 focus:ring-[#3DA25E]/10 transition"
                                     />
 
                                     {errors.name && (
-                                        <p className="text-red-500 text-xs mt-1.5">
+                                        <p className="text-red-500 text-xs mt-1.5 font-medium">
                                             {errors.name.message}
                                         </p>
                                     )}
@@ -179,12 +186,12 @@ const AddProduct = () => {
 
                                 {/* Product Price */}
                                 <div>
-                                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
                                         Price (BDT)
                                     </label>
 
                                     <div className="relative">
-                                        <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-sm font-semibold text-slate-400 pointer-events-none">
+                                        <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-sm font-bold text-slate-400 pointer-events-none">
                                             ৳
                                         </span>
 
@@ -200,12 +207,12 @@ const AddProduct = () => {
                                                 valueAsNumber: true,
                                             })}
                                             placeholder="0.00"
-                                            className="w-full pl-8 pr-3.5 py-2.5 text-sm text-slate-800 bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#3DA25E] focus:ring-2 focus:ring-[#3DA25E]/15 transition"
+                                            className="w-full pl-8 pr-3.5 py-2.5 text-sm text-slate-800 bg-slate-50/40 focus:bg-white border border-slate-300 rounded-xl focus:outline-none focus:border-[#3DA25E] focus:ring-4 focus:ring-[#3DA25E]/10 transition"
                                         />
                                     </div>
 
                                     {errors.price && (
-                                        <p className="text-red-500 text-xs mt-1.5">
+                                        <p className="text-red-500 text-xs mt-1.5 font-medium">
                                             {errors.price.message}
                                         </p>
                                     )}
@@ -214,21 +221,37 @@ const AddProduct = () => {
 
                             {/* Product Categories */}
                             <div>
-                                <div className="flex items-center justify-between mb-2.5">
-                                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600">
-                                        Select Product Categories
-                                    </label>
+                                <div className="flex items-center justify-between mb-3">
+                                    <div>
+                                        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                                            Product Categories
+                                        </label>
+                                        <span className="text-[11px] text-slate-400">
+                                            Select one or more shelves where this item appears
+                                        </span>
+                                    </div>
 
-                                    <span className="text-xs text-slate-400">
-                                        Choose multiple sections
-                                    </span>
+                                    <div className="flex items-center gap-2.5">
+                                        <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                                            {watchedCategories.length} selected
+                                        </span>
+                                        {watchedCategories.length > 0 && (
+                                            <button
+                                                type="button"
+                                                onClick={handleClearCategories}
+                                                className="text-xs font-semibold text-slate-500 hover:text-red-600 transition cursor-pointer"
+                                            >
+                                                Clear
+                                            </button>
+                                        )}
+                                    </div>
                                 </div>
 
                                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
                                     {categories.map((category) => (
                                         <label
                                             key={category}
-                                            className="group flex items-center gap-2.5 p-3 border border-slate-200 rounded-xl cursor-pointer bg-white hover:border-[#3DA25E]/60 hover:bg-slate-50/60 has-[:checked]:border-[#3DA25E] has-[:checked]:bg-emerald-50/60 has-[:checked]:shadow-2xs transition-all"
+                                            className="group flex items-center gap-2.5 px-3.5 py-2.5 border border-slate-200 rounded-xl cursor-pointer bg-white hover:border-[#3DA25E]/60 hover:bg-emerald-50/20 has-[:checked]:border-[#3DA25E] has-[:checked]:bg-emerald-50/70 transition-all"
                                         >
                                             <input
                                                 type="checkbox"
@@ -238,7 +261,7 @@ const AddProduct = () => {
                                                         value?.length > 0 ||
                                                         "Please select at least one category",
                                                 })}
-                                                className="checkbox checkbox-success checkbox-xs shrink-0"
+                                                className="checkbox checkbox-success checkbox-xs shrink-0 rounded"
                                             />
 
                                             <span className="text-xs sm:text-sm font-medium text-slate-700 group-has-[:checked]:text-[#197838] group-has-[:checked]:font-semibold truncate">
@@ -249,24 +272,25 @@ const AddProduct = () => {
                                 </div>
 
                                 {errors.categories && (
-                                    <p className="text-red-500 text-xs mt-1.5">
+                                    <p className="text-red-500 text-xs mt-1.5 font-medium">
                                         {errors.categories.message}
                                     </p>
                                 )}
                             </div>
                         </div>
 
-                        {/* Right Column: Image Upload */}
-                        <div className="lg:col-span-5 p-6 sm:p-8 bg-slate-50/40 flex flex-col justify-between">
+                        {/* Right Column: Image Upload & Live Card Summary */}
+                        <div className="lg:col-span-5 p-6 sm:p-8 bg-slate-50/60 flex flex-col justify-between">
+                            <div className="space-y-4">
+                                <div className="flex items-center justify-between">
+                                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
+                                        Product Photo & Preview
+                                    </label>
+                                    <span className="text-[11px] text-slate-400">Max 5 MB</span>
+                                </div>
 
-                            <div>
-                                <label className="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-2">
-                                    Product Photo
-                                </label>
-
-                                {/* Image Preview */}
-                                <div className="relative w-full aspect-square max-h-64 rounded-2xl border-2 border-dashed border-slate-300 bg-white flex flex-col items-center justify-center overflow-hidden p-3 transition hover:border-[#3DA25E]/70">
-
+                                {/* Preview Box */}
+                                <div className="relative w-full h-56 rounded-2xl border-2 border-dashed border-slate-300 bg-white flex flex-col items-center justify-center overflow-hidden p-3 transition hover:border-[#3DA25E]/70">
                                     {previewUrl ? (
                                         <>
                                             <img
@@ -301,19 +325,18 @@ const AddProduct = () => {
                                                 </svg>
                                             </div>
 
-                                            <p className="text-xs font-medium text-slate-700">
-                                                Choose a clear product photo
+                                            <p className="text-xs font-semibold text-slate-700">
+                                                Upload product photo
                                             </p>
-
                                             <p className="text-[11px] text-slate-400 mt-1">
-                                                PNG, JPG, or WEBP up to 5 MB
+                                                PNG, JPG, or WEBP
                                             </p>
                                         </div>
                                     )}
                                 </div>
 
                                 {/* File Input */}
-                                <div className="mt-3.5">
+                                <div>
                                     <input
                                         type="file"
                                         accept="image/*"
@@ -331,10 +354,39 @@ const AddProduct = () => {
                                     />
 
                                     {errors.photo && (
-                                        <p className="text-red-500 text-xs mt-1.5">
+                                        <p className="text-red-500 text-xs mt-1.5 font-medium">
                                             {errors.photo.message}
                                         </p>
                                     )}
+                                </div>
+
+                                {/* Live Listing Snapshot */}
+                                <div className="rounded-xl bg-white border border-slate-200/80 p-3.5">
+                                    <div className="flex items-start justify-between gap-3">
+                                        <p className="text-sm font-semibold text-slate-800 line-clamp-1">
+                                            {watchedName?.trim() || "Untitled Grocery Item"}
+                                        </p>
+                                        <span className="text-sm font-bold text-[#197838] shrink-0">
+                                            ৳{watchedPrice ? Number(watchedPrice).toLocaleString() : "0"}
+                                        </span>
+                                    </div>
+
+                                    <div className="mt-2 flex flex-wrap gap-1.5">
+                                        {watchedCategories.length > 0 ? (
+                                            watchedCategories.map((cat) => (
+                                                <span
+                                                    key={cat}
+                                                    className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-[#197838] border border-emerald-200/70"
+                                                >
+                                                    {cat}
+                                                </span>
+                                            ))
+                                        ) : (
+                                            <span className="text-[11px] text-slate-400">
+                                                No categories selected yet
+                                            </span>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
 

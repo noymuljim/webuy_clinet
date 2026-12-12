@@ -11,6 +11,7 @@ import DashboardLayout from "../layout/DashboardLayout";
 import DashboardHome from "../Pages/Dashboard/DashboardHome/DashboardHome";
 import PrivateRoute from "../Pages/PrivateRoute/PrivateRoute";
 import AddProduct from "../Pages/Dashboard/BusinessOwner/AddProduct";
+import ManageProduct from "../Pages/Dashboard/BusinessOwner/ManageProduct";
 export const router = createBrowserRouter([
   
   {
@@ -61,9 +62,13 @@ export const router = createBrowserRouter([
         Component: DashboardHome,
       },
       {
-        path:'AddProduct',
+        path:'add_product',
         Component:AddProduct
-      }
+      },
+      {
+        path:'manage_product',
+        Component:ManageProduct
+      },
     ]
   },
 ]);

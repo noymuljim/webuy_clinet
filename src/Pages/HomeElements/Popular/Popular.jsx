@@ -1,32 +1,37 @@
 
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../../Hooks/useAxiosSecure";
 
 const Popular = () => {
     const axiosSecure = useAxiosSecure();
 
-    const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(true);
+    const {
+        data: products = [],
+        isLoading,
+        isError,
+    } = useQuery({
+        queryKey: ["popularProducts"],
+        queryFn: async () => {
+            const res = await axiosSecure.get("/products");
 
-    useEffect(() => {
-        axiosSecure.get("/products")
-            .then((res) => {
-                const popularProducts = res.data.filter(
-                    (product) => product.categories?.includes("Popular")
-                );
+            const popularProducts = res.data.filter(
+                (product) => product.categories?.includes("Popular")
+            );
 
-                setProducts(popularProducts);
-            })
-            .catch((error) => {
-                console.error("Failed to fetch popular products:", error);
-            })
-            .finally(() => {
-                setLoading(false);
-            });
-    }, [axiosSecure]);
+            return popularProducts;
+        },
+    });
 
-    if (loading) {
+    if (isLoading) {
         return <p className="text-center py-10">Loading popular products...</p>;
+    }
+
+    if (isError) {
+        return (
+            <p className="text-center py-10 text-red-500">
+                Failed to load popular products.
+            </p>
+        );
     }
 
     return (

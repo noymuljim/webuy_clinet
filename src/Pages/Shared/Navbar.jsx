@@ -78,7 +78,7 @@ function Navbar() {
 <div>
               {
                 user && <>
-                  <li><NavLink to="/dashboard/addProduct" className="btn btn-secondary 
+                  <li><NavLink to="/dashboard/Add_product" className="btn btn-secondary 
 				rounded-full ">Dashboard</NavLink>
                   </li>
 
