@@ -1,8 +1,8 @@
 import BannerLeft from "../HomeElements/Banner/bannerLeft";
 import img from "../../assets/new.jpeg";
-import Categories from "../HomeElements/Categories/Categories";
 import Coverage from "../HomeElements/Coverage/Coverage";
 import Popular from "../HomeElements/Popular/Popular";
+import Dates from "../HomeElements/Dates/Dates";
 
 const Home = () => {
   return (
@@ -22,8 +22,8 @@ const Home = () => {
       </div>
       {/* section */}
       <div className="">
-        <Categories></Categories>
         <Popular></Popular>
+        <Dates></Dates>
         <Coverage></Coverage>
       </div>
 

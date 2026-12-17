@@ -4,11 +4,23 @@ import axios from "axios";
 import { Link, useLocation } from "react-router";
 import rimg from "../../assets/reg.jpeg";
 import SocialLogin from "./SocialLogin";
+import useAxiosSecure from "../../Hooks/useAxiosSecure";
+import { useState } from "react";
+import { LuEye, LuEyeClosed } from "react-icons/lu";
+import { toast } from "react-toastify";
 
 const Register = () => {
-    const { register, handleSubmit, formState: { errors } } = useForm();
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+
+    const { register, handleSubmit, watch, formState: { errors } } = useForm();
     const { registerUser, updateUserProfile } = useAuth();
     const location = useLocation();
+
+    const axiosSecure = useAxiosSecure()
+
+
 
     const handleRegister = (data) => {
         const profileImage = data.photo[0];
@@ -23,13 +35,23 @@ const Register = () => {
                 const imgAiPIurl = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_host_key}`;
 
                 axios.post(imgAiPIurl, formData).then(res => {
-                    console.log('after img upld', res.data.data.url);
+                    const photoURL = res.data.data.url;
 
                     const userProfile = {
                         displayName: data.name,
-                        photoURL: res.data.data.url
-                    };
+                        photoURL: photoURL,
+                        email: data.email,
 
+                    };
+                    axiosSecure.post('/users', userProfile)
+                        .then(res => {
+                            if (res.data.insertedId) {
+                                toast.success("Account created successfully! 🎉");
+
+                            }
+                        })
+
+                        
                     updateUserProfile(userProfile)
                         .then(() => {
                             console.log('user profile updated');
@@ -94,35 +116,93 @@ const Register = () => {
                                 <p className="text-red-500 text-xs mt-1">Email is required</p>
                             )}
                         </div>
-
                         {/* Password */}
                         <div>
                             <label className="block text-xs font-medium text-gray-500 mb-1">
                                 Password
                             </label>
-                            <input
-                                type="password"
-                                {...register('password', {
-                                    required: true,
-                                    minLength: 6,
-                                    pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/
-                                })}
-                                placeholder="Enter your password"
-                                className="w-full px-3.5 py-2.5 text-sm text-gray-800 bg-white border border-gray-300 rounded-lg lg:rounded focus:outline-none focus:border-[#4f46e5] focus:ring-1 focus:ring-[#4f46e5] transition"
-                            />
-                            {errors.password?.type === 'required' && (
-                                <p className="text-red-500 text-xs mt-1">Password is required</p>
+
+                            <div className="relative">
+                                <input
+                                    type={showPassword ? "text" : "password"}
+                                    {...register("password", {
+                                        required: true,
+                                        minLength: 6,
+                                        pattern: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).+$/
+                                    })}
+                                    placeholder="Enter your password"
+                                    className="w-full px-3.5 py-2.5 pr-11 text-sm text-gray-800 bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-[#4f46e5] focus:ring-1 focus:ring-[#4f46e5] transition"
+                                />
+
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-800"
+                                >
+                                    {showPassword ? (
+                                        <LuEye size={18} />
+                                    ) : (
+                                        <LuEyeClosed size={18} />
+                                    )}
+                                </button>
+                            </div>
+
+                            {errors.password?.type === "required" && (
+                                <p className="text-red-500 text-xs mt-1">
+                                    Password is required
+                                </p>
                             )}
-                            {errors.password?.type === 'minLength' && (
-                                <p className="text-red-500 text-xs mt-1">Password needs 6 characters or more</p>
+
+                            {errors.password?.type === "minLength" && (
+                                <p className="text-red-500 text-xs mt-1">
+                                    Password needs 6 characters or more
+                                </p>
                             )}
-                            {errors.password?.type === 'pattern' && (
+
+                            {errors.password?.type === "pattern" && (
                                 <p className="text-red-500 text-xs mt-1">
                                     Must include 1 uppercase, 1 lowercase, 1 number, and 1 special character
                                 </p>
                             )}
                         </div>
 
+                        {/* Confirm Password */}
+                        <div>
+                            <label className="block text-xs font-medium text-gray-500 mb-1">
+                                Confirm Password
+                            </label>
+
+                            <div className="relative">
+                                <input
+                                    type={showConfirmPassword ? "text" : "password"}
+                                    {...register("confirmPassword", {
+                                        required: "Please confirm your password",
+                                        validate: (value) =>
+                                            value === watch("password") || "Passwords do not match",
+                                    })}
+                                    placeholder="Confirm your password"
+                                    className="w-full px-3.5 py-2.5 pr-11 text-sm text-gray-800 bg-white border border-gray-300 rounded-lg focus:outline-none focus:border-[#4f46e5] focus:ring-1 focus:ring-[#4f46e5] transition"
+                                />
+
+                                <button
+                                    type="button"
+                                    onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-800"
+                                >
+                                    {showConfirmPassword ? (
+                                        <LuEye size={18} />
+                                    ) : (
+                                        <LuEyeClosed size={18} />
+                                    )}
+                                </button>
+                            </div>
+
+                            {errors.confirmPassword && (
+                                <p className="text-red-500 text-xs mt-1">
+                                    {errors.confirmPassword.message}
+                                </p>
+                            )}
+                        </div>
                         {/* Profile Photo */}
                         <div>
                             <label className="block text-xs font-medium text-gray-500 mb-1">
@@ -152,18 +232,18 @@ const Register = () => {
                         </div>
                     </form>
 
-  <div className="relative flex py-5 items-center">
-            <div className="flex-grow border-t border-gray-200"></div>
-            <span className="flex-shrink mx-3 text-xs uppercase text-gray-400 font-medium">
-              or 
-            </span>
-            <div className="flex-grow border-t border-gray-200"></div>
-          </div>
+                    <div className="relative flex py-5 items-center">
+                        <div className="flex-grow border-t border-gray-200"></div>
+                        <span className="flex-shrink mx-3 text-xs uppercase text-gray-400 font-medium">
+                            or
+                        </span>
+                        <div className="flex-grow border-t border-gray-200"></div>
+                    </div>
 
-          <div className="flex justify-center">
-            <SocialLogin />
-          </div>
-                    
+                    <div className="flex justify-center">
+                        <SocialLogin />
+                    </div>
+
 
                     <p className="text-center text-sm text-gray-700 font-medium mt-5 lg:mt-6">
                         Already registered?{" "}

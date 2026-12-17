@@ -9,6 +9,7 @@ const Login = () => {
   const navigate = useNavigate();
   const { signInUser } = useAuth();
 
+
   const {
     register,
     handleSubmit,
@@ -19,6 +20,7 @@ const Login = () => {
     signInUser(data.email, data.password)
       .then((result) => {
         console.log(result.user);
+        
         navigate(location?.state || "/");
       })
       .catch((error) => {

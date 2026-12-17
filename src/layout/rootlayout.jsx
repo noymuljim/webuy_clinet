@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import Navbar from "../Pages/Shared/navbar";
 import Footer from "../Pages/Shared/Footer";
+import Categories from "../Components/Categories/Categories";
 
 const rootlayout = () => {
     return (
@@ -13,7 +14,7 @@ const rootlayout = () => {
             </div>
             <Navbar></Navbar>
             <div className="bg-black text-white">
-                category
+               <Categories></Categories>
             </div>
            <div className="max-w-7xl mx-auto">
              <Outlet></Outlet>

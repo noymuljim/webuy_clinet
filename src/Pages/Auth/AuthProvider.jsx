@@ -28,6 +28,7 @@ const provider = new GoogleAuthProvider();
     const updateUserProfile=(profile)=>{
         return updateProfile(auth.currentUser,profile)
     }
+    
       useEffect(() => {
         const unSuscribe = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser);

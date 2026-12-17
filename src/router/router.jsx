@@ -12,18 +12,20 @@ import DashboardHome from "../Pages/Dashboard/DashboardHome/DashboardHome";
 import PrivateRoute from "../Pages/PrivateRoute/PrivateRoute";
 import AddProduct from "../Pages/Dashboard/BusinessOwner/AddProduct";
 import ManageProduct from "../Pages/Dashboard/BusinessOwner/ManageProduct";
+import Details from "../Pages/Details/Details";
+import CategoryProducts from "../Pages/CategoryProducts/CategoryProducts";
 export const router = createBrowserRouter([
-  
+
   {
     path: "/",
-   Component: rootlayout,
-   children:[
-    {
-        index:true,
+    Component: rootlayout,
+    children: [
+      {
+        index: true,
         Component: Home,
         loader: () => fetch('/public/coverage.json').then(res => res.json())
-    }
-   ]
+      }
+    ]
   },
   {
     path: '/',
@@ -37,6 +39,16 @@ export const router = createBrowserRouter([
         path: '/faq',
         element: <FAQ></FAQ>
       },
+
+      {
+        path: '/details/:id',
+        element: <Details></Details>
+      },
+      {
+        path: "/category/:category",
+        element: <CategoryProducts />
+      },
+
     ]
   },
   {
@@ -55,19 +67,19 @@ export const router = createBrowserRouter([
   },
   {
     path: 'dashboard',
-     element: <PrivateRoute><DashboardLayout></DashboardLayout></PrivateRoute>, 
+    element: <PrivateRoute><DashboardLayout></DashboardLayout></PrivateRoute>,
     children: [
       {
         index: true,
         Component: DashboardHome,
       },
       {
-        path:'add_product',
-        Component:AddProduct
+        path: 'add_product',
+        Component: AddProduct
       },
       {
-        path:'manage_product',
-        Component:ManageProduct
+        path: 'manage_product',
+        Component: ManageProduct
       },
     ]
   },

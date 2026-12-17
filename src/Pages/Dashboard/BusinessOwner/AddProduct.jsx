@@ -14,6 +14,7 @@ const categories = [
     "Cook",
     "Wholesale",
     "Others",
+    "New arrival"
 ];
 
 const AddProduct = () => {
