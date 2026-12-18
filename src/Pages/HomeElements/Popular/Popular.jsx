@@ -44,7 +44,13 @@ const Popular = () => {
         <div className="max-w-7xl mx-auto px-4 py-10">
 
             <div className="flex justify-between items-center mb-8">
-                <h1 className="text-2xl font-bold">Popular Products</h1>
+
+                <div className="flex items-center gap-2.5">
+                    <span className="w-2.5 h-6 rounded-full bg-[#3DA25E]" />
+                    <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                       Popular
+                    </h1>
+                </div>
                 <NavLink
                     to="/category/Popular"
                     className="text-sm font-semibold text-[#197838] hover:underline flex items-center gap-2"
@@ -81,7 +87,7 @@ const Popular = () => {
                                 spaceBetween: 20,
                             },
                             1024: {
-                                slidesPerView: 4,
+                                slidesPerView: 5,
                                 spaceBetween: 20,
                             },
                         }}

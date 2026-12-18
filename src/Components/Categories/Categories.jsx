@@ -1,5 +1,5 @@
-import { NavLink } from "react-router";
 
+import { NavLink } from "react-router";
 
 const Categories = () => {
     const AllCategories = [
@@ -9,22 +9,29 @@ const Categories = () => {
         "Seeds",
         "Nuts",
         "Dates",
-        "Cook",
+        "Spices",
         "Wholesale",
         "Others",
-        "New arrival"
+        "New arrival",
+       
     ];
 
     return (
-        <div className="max-w-7xl mx-auto px-4">
-            <div className="flex items-center gap-8 py-3 overflow-x-auto whitespace-nowrap">
+        <div className="px-5 py-6">
+            <h2 className=" text-black text-lg font-bold mb-6">
+                Categories
+            </h2>
+
+            <div className="flex flex-col gap-2">
                 {AllCategories.map((cat) => (
                     <NavLink
                         key={cat}
                         to={`/category/${encodeURIComponent(cat)}`}
                         className={({ isActive }) =>
-                            `text-sm font-medium transition hover:text-green-400 ${
-                                isActive ? "text-green-400" : "text-white"
+                            `block px-4 py-3 rounded-lg text-sm font-medium transition ${
+                                isActive
+                                    ? "bg-green-700 text-black"
+                                    : "text-black hover:bg-gray-800 hover:text-white"
                             }`
                         }
                     >

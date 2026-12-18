@@ -6,7 +6,7 @@ import { NavLink } from "react-router";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination } from "swiper/modules";
-
+import datesbanner from "../../../assets/datesbanner.jpeg"
 import "swiper/css";
 import "swiper/css/pagination";
 
@@ -44,7 +44,12 @@ const Dates = () => {
         <div className="max-w-7xl mx-auto px-4 py-10">
 
             <div className="flex justify-between items-center mb-8">
-                <h1 className="text-2xl font-bold">Dates</h1>
+                <div className="flex items-center gap-2.5">
+                    <span className="w-2.5 h-6 rounded-full bg-[#3DA25E]" />
+                    <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                      Dates
+                    </h1>
+                </div>
 
                 <NavLink
                     to="/category/Dates"
@@ -53,6 +58,7 @@ const Dates = () => {
                     See All <FaArrowRight />
                 </NavLink>
             </div>
+            <img className="rounded-2xl mb-5" src={datesbanner} alt="" />
 
             {products.length === 0 ? (
                 <p className="text-center text-gray-500">
@@ -82,7 +88,7 @@ const Dates = () => {
                             spaceBetween: 20,
                         },
                         1024: {
-                            slidesPerView: 4,
+                            slidesPerView: 5,
                             spaceBetween: 20,
                         },
                     }}

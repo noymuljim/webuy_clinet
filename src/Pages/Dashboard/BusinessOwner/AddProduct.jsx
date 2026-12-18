@@ -11,7 +11,7 @@ const categories = [
     "Seeds",
     "Nuts",
     "Dates",
-    "Cook",
+    "Spices",
     "Wholesale",
     "Others",
     "New arrival"
@@ -77,30 +77,33 @@ const AddProduct = () => {
     const handleAdd = (data) => {
         setLoading(true);
 
-        const productImage = data.photo[0];
+        const productImage = data.photo?.[0];
         const formData = new FormData();
-        formData.append("image", productImage);
+        formData.append("file", productImage);
+//new
+            formData.append("upload_preset", import.meta.env.VITE_cloudinary_preset);
 
-        const imgBBApiUrl = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_host_key}`;
+        // const imgBBApiUrl = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_host_key}`;
+    const uploadUrl = `https://api.cloudinary.com/v1_1/${import.meta.env.VITE_cloudinary_cloud_name}/image/upload`;
 
         axios
-            .post(imgBBApiUrl, formData)
-            .then((imageResponse) => {
-                if (imageResponse.data.success) {
-                    const photoURL = imageResponse.data.data.url;
+            .post(uploadUrl, formData)
+          .then((imageResponse) => {
+    const photoURL = imageResponse.data?.secure_url;
 
-                    const productData = {
-                        name: data.name.trim(),
-                        price: Number(data.price),
-                        categories: data.categories,
-                        photo: photoURL,
-                    };
+    if (!photoURL) {
+        throw new Error("Image upload failed");
+    }
 
-                    return axiosSecure.post("/product", productData);
-                }
+    const productData = {
+        name: data.name.trim(),
+        price: Number(data.price),
+        categories: data.categories,
+        photo: photoURL,
+    };
 
-                throw new Error("Image upload failed");
-            })
+    return axiosSecure.post("/product", productData);
+})
             .then((res) => {
                 if (res?.data?.insertedId) {
                     Swal.fire({
@@ -116,8 +119,8 @@ const AddProduct = () => {
                 }
             })
             .catch((error) => {
-                console.error("Product upload failed:", error);
-
+               console.error("full error:", error);
+console.error("status:", error.response?.status, "data:", error.response?.data);
                 Swal.fire({
                     icon: "error",
                     title: "Upload Failed!",

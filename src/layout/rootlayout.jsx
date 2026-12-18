@@ -1,28 +1,41 @@
+
 import { Outlet } from "react-router";
 import Navbar from "../Pages/Shared/navbar";
 import Footer from "../Pages/Shared/Footer";
 import Categories from "../Components/Categories/Categories";
 
-const rootlayout = () => {
+const RootLayout = () => {
     return (
         <div>
             <div>
                 <h1 className="bg-green-500 text-white p-2 text-sm">
                     Gulbadan Supermarket, Moulvibazar, Dhaka.
                     Email: Info@webuyltd.com
-                    Hot Line: +8801925837424</h1>
+                    Hot Line: +8801925837424
+                </h1>
             </div>
-            <Navbar></Navbar>
-            <div className="bg-black text-white">
-               <Categories></Categories>
-            </div>
-           <div className="max-w-7xl mx-auto">
-             <Outlet></Outlet>
-           </div>
-            <Footer></Footer>
 
+            <Navbar />
+
+            {/* Main Layout */}
+            <div className="grid grid-cols-[1.2fr_6fr] gap-4">
+
+                {/* Categories Sidebar */}
+                <aside className="bg-white h-[calc(100vh-120px)] overflow-y-auto">
+                    <Categories />
+                </aside>
+
+                {/* Main Content */}
+                <main className="h-[calc(100vh-120px)] overflow-y-auto min-w-0">
+                    <Outlet />
+                       <Footer />
+                </main>
+
+            </div>
+
+         
         </div>
     );
 };
 
-export default rootlayout;
+export default RootLayout;

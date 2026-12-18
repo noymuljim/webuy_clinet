@@ -23,6 +23,7 @@ const ManageProduct = () => {
         "Cook",
         "Wholesale",
         "Others",
+        "New arrival"
     ];
 
     // Fetch all products

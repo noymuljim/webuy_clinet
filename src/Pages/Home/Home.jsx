@@ -3,6 +3,8 @@ import img from "../../assets/new.jpeg";
 import Coverage from "../HomeElements/Coverage/Coverage";
 import Popular from "../HomeElements/Popular/Popular";
 import Dates from "../HomeElements/Dates/Dates";
+import NewArrival from "../HomeElements/NewArrival/NewArrival";
+import Spices from "../HomeElements/Spices/Spices";
 
 const Home = () => {
   return (
@@ -22,8 +24,10 @@ const Home = () => {
       </div>
       {/* section */}
       <div className="">
+        <NewArrival></NewArrival>
         <Popular></Popular>
         <Dates></Dates>
+        <Spices></Spices>
         <Coverage></Coverage>
       </div>
 
