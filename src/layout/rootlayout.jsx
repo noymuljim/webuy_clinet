@@ -47,7 +47,7 @@ const RootLayout = () => {
                 </aside>
 
                 {/* Main Content */}
-                <main className="h-[calc(100vh-120px)] overflow-y-auto min-w-0 bg-gray-50">
+                <main className="h-[calc(100vh-120px)] overflow-y-auto min-w-0 bg-orange-50">
                     <Outlet />
  <Footer />
                 </main>
