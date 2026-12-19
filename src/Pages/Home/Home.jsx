@@ -5,6 +5,8 @@ import Popular from "../HomeElements/Popular/Popular";
 import Dates from "../HomeElements/Dates/Dates";
 import NewArrival from "../HomeElements/NewArrival/NewArrival";
 import Spices from "../HomeElements/Spices/Spices";
+import FeatureStrip from "../HomeElements/FeatureStrip/FeatureStrip";
+import Feedback from "../HomeElements/Feedback/Feedback";
 
 const Home = () => {
   return (
@@ -28,6 +30,8 @@ const Home = () => {
         <Popular></Popular>
         <Dates></Dates>
         <Spices></Spices>
+        <FeatureStrip></FeatureStrip>
+        <Feedback></Feedback>
         <Coverage></Coverage>
       </div>
 

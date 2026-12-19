@@ -5,8 +5,9 @@ import Swal from "sweetalert2";
 import useAxiosSecure from "../../../Hooks/useAxiosSecure";
 
 const categories = [
+    "Special Offer",
     "Combo",
-    "Household Items",
+    "Household",
     "Popular",
     "Seeds",
     "Nuts",
@@ -14,7 +15,8 @@ const categories = [
     "Spices",
     "Wholesale",
     "Others",
-    "New arrival"
+    "New arrival",
+    "Baby care"
 ];
 
 const AddProduct = () => {

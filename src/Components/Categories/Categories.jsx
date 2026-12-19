@@ -1,41 +1,56 @@
-
 import { NavLink } from "react-router";
+import {
+    FiPercent,
+    FiLayers,
+    FiTrendingUp,
+    
+    FiBox,
+    FiGrid,
+    FiZap,
+    FiHeart,
+} from "react-icons/fi";
+import { PiHammer } from "react-icons/pi";
+import { RiSeedlingLine } from "react-icons/ri";
+import { GiAlmond } from "react-icons/gi";
+import { TbBrandSnapseed } from "react-icons/tb";
+import { GiHotSpices } from "react-icons/gi";
+
+
+
+const categoryItems = [
+    { name: "Special Offer", icon: FiPercent },
+    { name: "Combo", icon: FiLayers },
+    { name: "Household", icon: PiHammer },
+
+    { name: "Popular", icon: FiTrendingUp },
+    { name: "Seeds", icon: RiSeedlingLine },
+    { name: "Nuts", icon: GiAlmond },
+    { name: "Dates", icon: TbBrandSnapseed },
+    { name: "Spices", icon: GiHotSpices },
+    { name: "Wholesale", icon: FiBox },
+    { name: "Others", icon: FiGrid },
+    { name: "New arrival", icon: FiZap },
+    { name: "Baby care", icon: FiHeart },
+];
 
 const Categories = () => {
-    const AllCategories = [
-        "Combo",
-        "Household Items",
-        "Popular",
-        "Seeds",
-        "Nuts",
-        "Dates",
-        "Spices",
-        "Wholesale",
-        "Others",
-        "New arrival",
-       
-    ];
-
     return (
         <div className="px-5 py-6">
-            <h2 className=" text-black text-lg font-bold mb-6">
-                Categories
-            </h2>
-
             <div className="flex flex-col gap-2">
-                {AllCategories.map((cat) => (
+                {categoryItems.map(({ name, icon: Icon }) => (
                     <NavLink
-                        key={cat}
-                        to={`/category/${encodeURIComponent(cat)}`}
+                        key={name}
+                        to={`/category/${encodeURIComponent(name)}`}
                         className={({ isActive }) =>
-                            `block px-4 py-3 rounded-lg text-sm font-medium transition ${
+                            `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${
                                 isActive
-                                    ? "bg-green-700 text-black"
-                                    : "text-black hover:bg-gray-800 hover:text-white"
+                                    ? "bg-[#3DA25E] text-white shadow-xs"
+                                    : "text-slate-800 hover:bg-emerald-50 hover:text-[#197838]"
                             }`
                         }
                     >
-                        {cat}
+                        <Icon className="text-base shrink-0" aria-hidden="true" />
+                        <span>{name}</span>
                     </NavLink>
                 ))}
             </div>

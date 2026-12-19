@@ -14,12 +14,12 @@ const Coverage = () => {
     return (
         <div>
             <div className="flex justify-center ">
-                <h1 className="text-2xl font-bold ">Our Physical Outlet</h1>
+                <h1 className="text-center font-bold text-4xl py-10 ">Our Physical Outlet</h1>
             </div>
 
             <div className="flex flex-col md:flex-row gap-4 items-stretch">
                 {/* Image - 70% */}
-                <div className="w-full md:w-[70%]">
+                <div className="w-full md:w-[70%] hidden md:block">
                     <img
                         src={cover}
                         alt="Coverage area"
