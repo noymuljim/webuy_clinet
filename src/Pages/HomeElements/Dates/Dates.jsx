@@ -9,6 +9,7 @@ import { Autoplay, Pagination } from "swiper/modules";
 import datesbanner from "../../../assets/datesbanner.jpeg"
 import "swiper/css";
 import "swiper/css/pagination";
+import CardItem from "../../../Components/CardItem/CardItem";
 
 const Dates = () => {
     const axiosSecure = useAxiosSecure();
@@ -100,25 +101,7 @@ const Dates = () => {
                                 to={`/details/${product._id}`}
                                 className="block group h-full"
                             >
-                                <div className="h-full border border-gray-200 rounded-xl p-3 hover:shadow-lg transition">
-
-                                    <img
-                                        src={product.photo}
-                                        alt={product.name}
-                                        className="w-full h-36 md:h-40 object-cover rounded-lg"
-                                    />
-
-                                    <div className="mt-3">
-                                        <h2 className="font-semibold text-sm md:text-base text-gray-800 group-hover:text-[#197838] transition line-clamp-2 min-h-10">
-                                            {product.name}
-                                        </h2>
-
-                                        <p className="text-green-600 font-bold mt-2">
-                                            ৳{product.price}
-                                        </p>
-                                    </div>
-
-                                </div>
+                                 <CardItem product={product} />
                             </NavLink>
                         </SwiperSlide>
                     ))}

@@ -12,9 +12,9 @@ const Coverage = () => {
     const position = [23.71552, 90.39827];
 
     return (
-        <div>
+        <div className="max-w-7xl mx-auto px-4 py-12">
             <div className="flex justify-center ">
-                <h1 className="text-center font-bold text-4xl py-10 ">Our Physical Outlet</h1>
+                <h1 className="text-center font-bold text-4xl py-10 ">Visit our store</h1>
             </div>
 
             <div className="flex flex-col md:flex-row gap-4 items-stretch">
