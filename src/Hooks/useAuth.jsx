@@ -1,5 +1,5 @@
 import { use } from 'react';
-import { AuthContext } from '../Pages/Auth/AuthContext';
+import { AuthContext } from '../context/AuthContext';
 
 const useAuth = () => {
     const authInfo= use(AuthContext);

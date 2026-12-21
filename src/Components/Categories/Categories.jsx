@@ -3,7 +3,6 @@ import {
     FiPercent,
     FiLayers,
     FiTrendingUp,
-    
     FiBox,
     FiGrid,
     FiZap,
@@ -14,13 +13,21 @@ import { RiSeedlingLine } from "react-icons/ri";
 import { GiAlmond } from "react-icons/gi";
 import { TbBrandSnapseed } from "react-icons/tb";
 import { GiHotSpices } from "react-icons/gi";
+import { GiHoneypot } from "react-icons/gi";
+import { LuLeafyGreen } from "react-icons/lu";
+import { MdOutlineAddBusiness } from "react-icons/md";
+
+
 
 
 
 const categoryItems = [
+    { name: "All product", icon: MdOutlineAddBusiness },
     { name: "Special Offer", icon: FiPercent },
     { name: "Combo", icon: FiLayers },
     { name: "Household", icon: PiHammer },
+    { name: "Honey", icon: GiHoneypot },
+    { name: "Oil", icon: LuLeafyGreen },
 
     { name: "Popular", icon: FiTrendingUp },
     { name: "Seeds", icon: RiSeedlingLine },
@@ -42,10 +49,9 @@ const Categories = () => {
                         key={name}
                         to={`/category/${encodeURIComponent(name)}`}
                         className={({ isActive }) =>
-                            `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${
-                                isActive
-                                    ? "bg-[#3DA25E] text-white shadow-xs"
-                                    : "text-slate-800 hover:bg-emerald-50 hover:text-[#197838]"
+                            `flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition ${isActive
+                                ? "bg-[#3DA25E] text-white shadow-xs"
+                                : "text-slate-800 hover:bg-emerald-50 hover:text-[#197838]"
                             }`
                         }
                     >

@@ -33,7 +33,7 @@ function Navbar() {
   );
 
   return (
-    <div className="navbar bg-base-100 shadow-sm">
+    <div className="navbar bg-orange-100 shadow-sm">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -78,7 +78,7 @@ function Navbar() {
 <div>
               {
                 user && <>
-                  <li><NavLink to="/dashboard/Add_product" className="btn btn-secondary 
+                  <li><NavLink to="/dashboard/Add_product" className="btn bg-green-500 
 				rounded-full ">Dashboard</NavLink>
                   </li>
 

@@ -1,6 +1,7 @@
 import { NavLink, useParams } from "react-router";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
 import { useQuery } from "@tanstack/react-query";
+import CardItem from "../../Components/CardItem/CardItem";
 
 
 
@@ -43,9 +44,12 @@ const CategoryProducts = () => {
     return (
         <div className="max-w-7xl mx-auto px-4 py-10">
 
-            <h1 className="text-2xl font-bold text-gray-800 mb-8">
-                {category}
+            <h1 className="text-2xl font-bold text-gray-800 mb-8 ">
+                {category} /
+    <span className="text-sm text-gray-500">Total Items: {products.length}</span>
+
             </h1>
+
 
             {products.length === 0 ? (
                 <p className="text-center text-gray-500 py-10">
@@ -59,25 +63,7 @@ const CategoryProducts = () => {
                             to={`/details/${product._id}`}
                             className="block group"
                         >
-                            <div className="h-full border border-gray-200 rounded-xl p-3 hover:shadow-lg transition">
-
-                                <img
-                                    src={product.photo}
-                                    alt={product.name}
-                                    className="w-full h-40 object-cover rounded-lg"
-                                />
-
-                                <div className="mt-3">
-                                    <h2 className="font-semibold text-gray-800 group-hover:text-[#197838] transition">
-                                        {product.name}
-                                    </h2>
-
-                                    <p className="text-green-600 font-bold mt-2">
-                                        ৳{product.price}
-                                    </p>
-                                </div>
-
-                            </div>
+                              <CardItem product={product} />
                         </NavLink>
                     ))}
                 </div>

@@ -1,22 +1,25 @@
-import {  createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
 import { AuthContext } from "./AuthContext";
-import { auth } from "../../firebase/firebaseinit";
+import { auth } from "../firebase/firebase.init";
 import { useEffect, useState } from "react";
 
 const AuthProvider = ({ children }) => {
-const provider = new GoogleAuthProvider();
+    const provider = new GoogleAuthProvider();
 
-   const [user, setUser] = useState(null);
+    const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
-   
-    const Google = () => {
-    return signInWithPopup(auth, provider);
-};
-     const registerUser=(email, password)=>{
-         setLoading(true)
+
+    const SignInGoogle = () => {
+        setLoading(true)
+        return signInWithPopup(auth, provider);
+    };
+
+    const registerUser = (email, password) => {
+        setLoading(true)
         return createUserWithEmailAndPassword(auth, email, password)
     }
-    const LogOut = () => {
+
+      const LogOut = () => {
          setLoading(true)
         return signOut(auth);
     }
@@ -29,7 +32,11 @@ const provider = new GoogleAuthProvider();
         return updateProfile(auth.currentUser,profile)
     }
     
-      useEffect(() => {
+    const authInfo = {
+        registerUser, SignInGoogle,LogOut,signInUser,user, loading,updateUserProfile
+    }
+
+     useEffect(() => {
         const unSuscribe = onAuthStateChanged(auth, (currentUser) => {
             setUser(currentUser);
 
@@ -39,13 +46,16 @@ const provider = new GoogleAuthProvider();
             unSuscribe();
         }
     }, [])
-    const authInfo = {
- Google, LogOut,registerUser,user, loading,signInUser,updateUserProfile
-    }
+
+
+
+
+
     return (
         <AuthContext value={authInfo}>
             {children}
         </AuthContext>
     );
 };
+
 export default AuthProvider;

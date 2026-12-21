@@ -1,3 +1,4 @@
+
 import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../../Hooks/useAxiosSecure";
 import { NavLink } from "react-router";
@@ -7,6 +8,7 @@ import { Autoplay, Pagination } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/pagination";
+
 import { FaArrowRight } from "react-icons/fa";
 import { HiSparkles } from "react-icons/hi2";
 
@@ -51,6 +53,7 @@ const NewArrival = () => {
             <div className="flex justify-between items-center mb-6">
                 <div className="flex items-center gap-2.5">
                     <span className="w-2.5 h-6 rounded-full bg-[#3DA25E]" />
+
                     <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
                         New Arrivals
                     </h1>
@@ -96,23 +99,65 @@ const NewArrival = () => {
                     className="popularSwiper pb-11!"
                 >
                     {products.map((product) => {
-                       
+                        // Get all valid variants
+                        const variants = (product.variants || []).filter(
+                            (variant) => Number(variant.price) > 0
+                        );
+
+                        // Find lowest and highest selling prices
+                        const prices = variants.map((variant) =>
+                            Number(variant.price)
+                        );
+
+                        const lowestPrice = prices.length
+                            ? Math.min(...prices)
+                            : 0;
+
+                        const highestPrice = prices.length
+                            ? Math.max(...prices)
+                            : 0;
+
+                        // Find the highest discount among variants
+                        const discounts = variants
+                            .filter(
+                                (variant) =>
+                                    Number(variant.oldPrice) >
+                                    Number(variant.price)
+                            )
+                            .map((variant) =>
+                                Math.round(
+                                    ((Number(variant.oldPrice) -
+                                        Number(variant.price)) /
+                                        Number(variant.oldPrice)) *
+                                        100
+                                )
+                            );
+
+                        const maxDiscount = discounts.length
+                            ? Math.max(...discounts)
+                            : 0;
+
+                        const hasDiscount = maxDiscount > 0;
 
                         return (
-                            <SwiperSlide key={product._id} className="h-auto">
+                            <SwiperSlide
+                                key={product._id}
+                                className="h-auto"
+                            >
                                 <NavLink
                                     to={`/details/${product._id}`}
                                     className="block group h-full"
                                 >
                                     <div className="relative h-full flex items-center gap-5 sm:gap-7 bg-gradient-to-r from-white via-white to-amber-50/35 border border-slate-200/80 rounded-2xl p-4 sm:p-6 hover:border-[#3DA25E]/60 hover:shadow-md transition-all duration-200 overflow-hidden">
-                                        {/* Top-Right Corner Ribbon Badge */}
+
+                                        {/* New Arrival Badge */}
                                         <span className="absolute top-0 right-0 inline-flex items-center gap-1.5 bg-[#3DA25E] text-white text-xs font-bold px-3.5 py-1.5 rounded-bl-xl shadow-2xs">
                                             <HiSparkles className="text-sm" />
                                             <span>New Arrival</span>
                                         </span>
 
-                                        {/* Left Product Image Area */}
-                                        <div className="relative w-32 h-36 sm:w-44 sm:h-48 shrink-0 flex items-center justify-center bg-white rounded-xl p-2">
+                                        {/* Product Image */}
+                                        <div className="relative w-32 h-36 sm:w-44 sm:h-48 shrink-0 flex items-center justify-center bg-white rounded-xl p-2 overflow-hidden">
                                             <img
                                                 src={product.photo}
                                                 alt={product.name}
@@ -121,20 +166,42 @@ const NewArrival = () => {
                                             />
                                         </div>
 
-                                        {/* Right Product Info (No Buttons) */}
+                                        {/* Product Info */}
                                         <div className="flex-1 min-w-0 pt-4 sm:pt-2 space-y-2.5">
+
                                             <h2 className="font-bold text-lg sm:text-2xl text-slate-800 group-hover:text-[#197838] transition line-clamp-2 leading-snug">
                                                 {product.name}
                                             </h2>
 
-                                            <div className="flex items-baseline gap-3 flex-wrap">
-                                                <span className="text-xl sm:text-2xl font-extrabold text-[#3DA25E]">
-                                                    ৳{product.price.toLocaleString()}
-                                                </span>
+                                            {variants.length > 0 ? (
+                                                <>
+                                                    {/* Price Range */}
+                                                    <div className="flex items-baseline gap-2 flex-wrap">
+                                                        <span className="text-xl sm:text-2xl font-extrabold text-[#3DA25E]">
+                                                            {lowestPrice === highestPrice
+                                                                ? `৳${lowestPrice.toLocaleString("en-BD")}`
+                                                                : `৳${lowestPrice.toLocaleString("en-BD")} - ৳${highestPrice.toLocaleString("en-BD")}`}
+                                                        </span>
+                                                    </div>
 
-                                              
-                                            </div>
+                                                    {/* Discount and Options */}
+                                                    <div className="flex items-center gap-2 flex-wrap">
+                                                        {hasDiscount && (
+                                                            <span className="text-[11px] font-bold text-red-600 bg-red-50 px-2.5 py-1 rounded-md">
+                                                                Up to {maxDiscount}% OFF
+                                                            </span>
+                                                        )}
 
+                                                        <span className="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">
+                                                            {variants.length} {variants.length === 1 ? "Option" : "Options"}
+                                                        </span>
+                                                    </div>
+                                                </>
+                                            ) : (
+                                                <p className="text-sm text-slate-400">
+                                                    Price unavailable
+                                                </p>
+                                            )}
                                         </div>
                                     </div>
                                 </NavLink>
