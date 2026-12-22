@@ -4,10 +4,12 @@ import useAxiosSecure from "../../Hooks/useAxiosSecure";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import Loading from "../../Components/Loading";
-
+import { useCart } from "../../context/CartContext";
+import { toast } from "react-toastify";
 const Details = () => {
     const { id } = useParams();
     const axiosSecure = useAxiosSecure();
+const { addToCart } = useCart();
 
     const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
     const [quantity, setQuantity] = useState(1);
@@ -63,268 +65,251 @@ const Details = () => {
         ? Math.round(((oldPrice - unitPrice) / oldPrice) * 100)
         : 0;
 
-    const handleAddToCart = () => {
-        if (!selectedVariant) {
-            return;
-        }
+  const handleAddToCart = () => {
+    if (!selectedVariant) return;
 
-        const cartItem = {
-            productId: product._id,
-            name: product.name,
-            photo: product.photo,
-            variant: {
-                label: selectedVariant.label,
-                price: unitPrice,
-                oldPrice: oldPrice || null,
-            },
-            quantity,
-            totalPrice,
-        };
+    addToCart({
+        id: `${product._id}-${selectedVariant.label}`,
+        productId: product._id,
+        name: product.name,
+        photo: product.photo,
+        label: selectedVariant.label,
+        price: unitPrice,
+        oldPrice: oldPrice || null,
+        quantity,
+    });
 
-        console.log("Cart Item:", cartItem);
+    setQuantity(1);
+toast.success("Added to cart");
+   
+};
 
-        // Connect your cart functionality here.
-    };
 
     return (
-        <div className="max-w-7xl mx-auto px-4 py-10">
+        <div className="min-h-screen bg-white">
+            <div className="max-w-7xl mr-[150px] mx-auto px-4 sm:px-6 py-6 md:py-10">
 
-            <NavLink
-                to="/"
-                className="text-sm text-green-600 hover:underline mb-6 inline-block"
-            >
-                ← Back to Home
-            </NavLink>
+                <NavLink
+                    to="/"
+                    className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#197838] mb-7 transition"
+                >
+                    <span>←</span> Back to Home
+                </NavLink>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16 items-start">
 
-                {/* Product Image */}
-                <div className="bg-gray-50 rounded-2xl p-5">
-                    <img
-                        src={product.photo}
-                        alt={product.name}
-                        className="w-full h-80 md:h-[450px] object-contain rounded-xl"
-                    />
-                </div>
-
-                {/* Product Information */}
-                <div className="space-y-5">
-
-                    <h1 className="text-3xl font-bold text-gray-800">
-                        {product.name}
-                    </h1>
-
-                    {/* Price */}
-                    <div>
-                        {selectedVariant ? (
-                            <div className="flex flex-wrap items-center gap-3">
-                                <p className="text-3xl font-bold text-green-600">
-                                    ৳{unitPrice.toFixed(2)}
-                                </p>
-
-                                {hasDiscount && (
-                                    <>
-                                        <p className="text-lg text-gray-400 line-through">
-                                            ৳{oldPrice.toFixed(2)}
-                                        </p>
-
-                                        <span className="bg-red-100 text-red-600 px-2 py-1 rounded-md text-sm font-semibold">
-                                            {discountPercentage}% OFF
-                                        </span>
-                                    </>
-                                )}
-                            </div>
-                        ) : (
-                            <p className="text-gray-500">
-                                Price unavailable
-                            </p>
-                        )}
-
-                        {selectedVariant?.label && (
-                            <p className="text-sm text-gray-500 mt-1">
-                                Price for {selectedVariant.label}
-                            </p>
-                        )}
+                    {/* Product Image */}
+                    <div className="space-y-3">
+                        <div className="bg-[#fafafa] border border-gray-100 rounded-2xl p-5 md:p-8">
+                            <img
+                                src={product.photo}
+                                alt={product.name}
+                                className="w-full h-[300px] sm:h-[380px] md:h-[430px] object-contain"
+                            />
+                        </div>
                     </div>
 
-                    {/* Categories */}
-                    {product.categories?.length > 0 && (
-                        <div className="flex flex-wrap gap-2">
-                            {product.categories.map((category, index) => (
-                                <span
-                                    key={index}
-                                    className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm"
-                                >
-                                    {category}
-                                </span>
-                            ))}
-                        </div>
-                    )}
+                    {/* Product Information */}
+                    <div className="space-y-6">
 
-                    <div className="divider"></div>
-
-                    {/* Variant Selection */}
-                    {variants.length > 0 && (
+                        {/* Name and Category */}
                         <div>
-                            <h2 className="font-semibold text-lg mb-3">
-                                Select Option
+                            <h1 className="text-2xl md:text-3xl font-bold text-gray-900 tracking-tight">
+                                {product.name}
+                            </h1>
+
+                        </div>
+
+                        {/* Price */}
+                        <div className="flex items-center flex-wrap gap-3">
+                            {selectedVariant ? (
+                                <>
+                                    <span className="text-3xl font-bold text-gray-900">
+                                        ৳{unitPrice.toLocaleString("en-BD")}
+                                    </span>
+
+                                    {hasDiscount && (
+                                        <>
+                                            <span className="text-lg text-gray-400 line-through">
+                                                ৳{oldPrice.toLocaleString("en-BD")}
+                                            </span>
+
+                                            <span className="bg-red-50 text-red-600 text-xs font-semibold px-2.5 py-1 rounded-md">
+                                                {discountPercentage}% OFF
+                                            </span>
+                                        </>
+                                    )}
+                                </>
+                            ) : (
+                                <p className="text-gray-500">Price unavailable</p>
+                            )}
+                        </div>
+
+                        <div className="border-t border-gray-100" />
+
+                        {/* Variant Selection */}
+                      
+                        {variants.length > 0 && (
+    <div className="space-y-3">
+        <div className="flex items-center justify-between">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Choose amount
+            </h2>
+            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+                {variants.length} {variants.length === 1 ? "option" : "options"}
+            </span>
+        </div>
+
+        <div
+            role="radiogroup"
+            aria-label="Product amount options"
+            className="grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+        >
+            {variants.map((variant, index) => {
+                const isSelected = selectedVariantIndex === index;
+                const variantPrice = Number(variant.price || 0);
+                const variantOldPrice = Number(variant.oldPrice || 0);
+                const variantHasDiscount =
+                    variantOldPrice > variantPrice && variantPrice > 0;
+                const discountPercent = variantHasDiscount
+                    ? Math.round(((variantOldPrice - variantPrice) / variantOldPrice) * 100)
+                    : 0;
+
+                return (
+                    <button
+                        key={index}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        onClick={() => setSelectedVariantIndex(index)}
+                        className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all active:scale-[0.99] ${
+                            isSelected
+                                ? "border-[#197838]   shadow-[0_6px_20px_-10px_rgba(25,120,56,0.45)] ring-1 ring-[#197838]/25"
+                                : "border-slate-200/90 bg-white hover:border-slate-300 hover:bg-slate-50/60"
+                        }`}
+                    >
+                        <div className="flex min-w-0 items-center gap-3">
+                            <span
+                                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                                    isSelected
+                                        ? "border-[#197838] bg-[#197838]"
+                                        : "border-slate-300 bg-white group-hover:border-slate-400"
+                                }`}
+                            >
+                                {isSelected && (
+                                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                                )}
+                            </span>
+
+                            <div className="min-w-0">
+                                <div className="flex items-center gap-2">
+                                    <span
+                                        className={`truncate text-sm font-semibold ${
+                                            isSelected ? "text-[#14632e]" : "text-slate-800"
+                                        }`}
+                                    >
+                                        {variant.label}
+                                    </span>
+
+                                    {variantHasDiscount && (
+                                        <span className="shrink-0 rounded-md bg-emerald-600/10 px-1.5 py-0.5 text-[10px] font-bold text-[#197838]">
+                                            -{discountPercent}%
+                                        </span>
+                                    )}
+                                </div>
+                            
+                            </div>
+                        </div>
+
+                        <div className="shrink-0 text-right">
+                            <span className="block text-sm font-bold text-slate-900">
+                                ৳{variantPrice.toLocaleString("en-BD")}
+                            </span>
+                            {variantHasDiscount && (
+                                <span className="block text-[11px] text-red-500 line-through">
+                                    ৳{variantOldPrice.toLocaleString("en-BD")}
+                                </span>
+                            )}
+                        </div>
+                    </button>
+                );
+            })}
+        </div>
+    </div>
+)}
+
+
+                        <div className="border-t border-gray-100" />
+
+                        {/* Quantity */}
+                        <div>
+                            <h2 className="text-sm font-semibold text-gray-800 mb-3">
+                                Quantity
                             </h2>
 
-                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                                {variants.map((variant, index) => {
-                                    const variantPrice = Number(
-                                        variant.price || 0
-                                    );
+                            <div className="flex items-center gap-4">
+                                <div className="flex items-center border border-gray-200 rounded-lg overflow-hidden">
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            setQuantity(prev => Math.max(1, prev - 1))
+                                        }
+                                        className="w-10 h-10 text-lg text-gray-600 hover:bg-gray-50"
+                                    >
+                                        −
+                                    </button>
 
-                                    const variantOldPrice = Number(
-                                        variant.oldPrice || 0
-                                    );
+                                    <span className="w-10 text-center font-semibold text-sm">
+                                        {quantity}
+                                    </span>
 
-                                    const variantHasDiscount =
-                                        variantOldPrice > variantPrice &&
-                                        variantPrice > 0;
+                                    <button
+                                        type="button"
+                                        onClick={() => setQuantity(prev => prev + 1)}
+                                        className="w-10 h-10 text-lg text-gray-600 hover:bg-gray-50"
+                                    >
+                                        +
+                                    </button>
+                                </div>
 
-                                    return (
-                                        <button
-                                            key={index}
-                                            type="button"
-                                            onClick={() =>
-                                                setSelectedVariantIndex(index)
-                                            }
-                                            className={`p-3 rounded-xl border text-sm transition ${
-                                                selectedVariantIndex === index
-                                                    ? "bg-[#197838] text-white border-[#197838]"
-                                                    : "bg-white text-gray-700 border-gray-300 hover:border-[#197838]"
-                                            }`}
-                                        >
-                                            <span className="block font-semibold">
-                                                {variant.label}
-                                            </span>
-
-                                            <span className="block mt-1 font-bold">
-                                                ৳{variantPrice.toFixed(2)}
-                                            </span>
-
-                                            {variantHasDiscount && (
-                                                <span
-                                                    className={`block text-xs mt-1 ${
-                                                        selectedVariantIndex === index
-                                                            ? "text-green-100"
-                                                            : "text-gray-400 line-through"
-                                                    }`}
-                                                >
-                                                    ৳{variantOldPrice.toFixed(2)}
-                                                </span>
-                                            )}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    )}
-
-                    <div className="divider"></div>
-
-                    {/* Quantity */}
-                    <div>
-                        <h2 className="font-semibold text-lg mb-3">
-                            Quantity
-                        </h2>
-
-                        <div className="flex items-center gap-4">
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setQuantity((prev) =>
-                                        Math.max(1, prev - 1)
-                                    )
-                                }
-                                className="w-10 h-10 rounded-lg border border-gray-300 hover:bg-gray-100 text-xl"
-                            >
-                                −
-                            </button>
-
-                            <span className="font-semibold text-lg min-w-6 text-center">
-                                {quantity}
-                            </span>
-
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setQuantity((prev) => prev + 1)
-                                }
-                                className="w-10 h-10 rounded-lg border border-gray-300 hover:bg-gray-100 text-xl"
-                            >
-                                +
-                            </button>
-                        </div>
-                    </div>
-
-                    {/* Price Summary */}
-                    <div className="bg-green-50 rounded-xl p-4 space-y-2">
-
-                        {selectedVariant && (
-                            <div className="flex justify-between text-sm text-gray-600">
-                                <span>Selected Option</span>
-                                <span className="font-semibold">
-                                    {selectedVariant.label}
+                                <span className="text-xs text-gray-400">
+                                    {selectedVariant?.label || ""}
                                 </span>
                             </div>
-                        )}
+                        </div>
 
-                        <div className="flex justify-between text-sm text-gray-600">
-                            <span>Unit Price</span>
-                            <span className="font-semibold">
-                                ৳{unitPrice.toFixed(2)}
+                        {/* Total */}
+                        <div className="bg-gray-50 rounded-xl p-4 flex items-center justify-between">
+                            <div>
+                                <p className="text-xs text-gray-500">Total Price</p>
+                                <p className="text-2xl font-bold text-gray-900 mt-1">
+                                    ৳{totalPrice.toLocaleString("en-BD")}
+                                </p>
+                            </div>
+
+                            <span className="text-xs text-gray-500">
+                                {quantity} × ৳{unitPrice.toLocaleString("en-BD")}
                             </span>
                         </div>
 
-                        <div className="flex justify-between text-sm text-gray-600">
-                            <span>Quantity</span>
-                            <span className="font-semibold">
-                                {quantity}
-                            </span>
-                        </div>
+                        {/* Add to Cart */}
+                        <button
+                            onClick={handleAddToCart}
+                            disabled={!selectedVariant}
+                            className="w-full h-12 rounded-lg bg-[#88c54e] hover:bg-[#469808] text-white font-semibold text-sm transition disabled:bg-gray-300 disabled:cursor-not-allowed"
+                        >
+                            Add to Cart
+                        </button>
 
-                        <div className="divider my-1"></div>
+                       
 
-                        <div className="flex justify-between items-center">
-                            <span className="font-semibold text-gray-700">
-                                Total Price
-                            </span>
-
-                            <span className="text-2xl font-bold text-[#197838]">
-                                ৳{totalPrice.toFixed(2)}
-                            </span>
-                        </div>
                     </div>
-
-                    {/* Product Description */}
-                    <div>
-                        <h2 className="font-semibold text-lg mb-2">
-                            Product Description
-                        </h2>
-
-                        <p className="text-gray-600 leading-relaxed">
-                            {product.description ||
-                                "No description available."}
-                        </p>
-                    </div>
-
-                    {/* Add to Cart */}
-                    <button
-                        onClick={handleAddToCart}
-                        disabled={!selectedVariant}
-                        className="btn bg-[#197838] hover:bg-green-800 text-white border-none w-full mt-4 disabled:bg-gray-400"
-                    >
-                        Add to Cart - ৳{totalPrice.toFixed(2)}
-                    </button>
                 </div>
-             
+
             </div>
-         
         </div>
     );
+
 };
 
 export default Details;
