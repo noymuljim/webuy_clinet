@@ -1,7 +1,7 @@
 import { Link, NavLink, Outlet } from "react-router";
 import { IoMdAdd } from "react-icons/io";
 import { RiHomeSmile2Line } from "react-icons/ri";
-import { MdOutlineManageSearch } from "react-icons/md";
+import { MdEmojiPeople, MdOutlineManageSearch } from "react-icons/md";
 import { FiBell, FiMessageSquare, FiLogOut } from "react-icons/fi";
 import logo from "../assets/slogo.png";
 import useRole from "../Hooks/useRole";
@@ -18,15 +18,13 @@ const DashboardLayout = () => {
     const linkStyle = ({ isActive }) =>
         `flex items-center gap-3.5 rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-150 ${
             isActive
-                ? "bg-[#C2EE74] text-slate-900 shadow-2xs"
+                ? "bg-[#88c54e] text-white shadow-2xs"
                 : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
         }`;
 
-    const formattedDate = new Date().toLocaleDateString("en-GB", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-    });
+        
+
+ 
 
     return (
         <div className="min-h-screen bg-[#F3F5F8] text-slate-800 font-sans">
@@ -67,9 +65,7 @@ const DashboardLayout = () => {
                                 <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-none">
                                     Dashboard
                                 </h1>
-                                <p className="mt-1 text-xs font-medium text-slate-400">
-                                    {formattedDate}
-                                </p>
+                               
                             </div>
                         </div>
 
@@ -91,19 +87,31 @@ const DashboardLayout = () => {
                                 <FiBell size={17} />
                             </button>
 
-                            <div className="flex items-center gap-2.5 pl-1">
-                                <div className="h-10 w-10 rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center text-sm font-bold text-[#197838] shrink-0">
-                                    WB
-                                </div>
-                                <div className="hidden md:block leading-tight">
-                                     <p className="truncate text-sm font-bold">
-                            {user.displayName || "No name"}
-                        </p>
-                        <p className="truncate text-xs capitalize text-base-content/60">
-                            {role}
-                        </p>
-                                </div>
-                            </div>
+                          <div className="flex items-center gap-2.5 pl-1">
+    <div className="h-10 w-10 rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center overflow-hidden shrink-0">
+        {user?.photoURL ? (
+            <img
+                src={user.photoURL}
+                alt={user.displayName || "User"}
+                className="h-full w-full object-cover"
+            />
+        ) : (
+            <span className="text-sm font-bold text-[#197838]">
+                {user?.displayName?.charAt(0)?.toUpperCase() || user?.email?.charAt(0)?.toUpperCase() || "U"}
+            </span>
+        )}
+    </div>
+
+    <div className="hidden md:block leading-tight">
+        <p className="truncate text-sm font-bold">
+            {user?.displayName || "No name"}
+        </p>
+
+        <p className="truncate text-xs capitalize text-base-content/60">
+            {role}
+        </p>
+    </div>
+</div>
                         </div>
                     </header>
 
@@ -152,6 +160,8 @@ const DashboardLayout = () => {
                                     </NavLink>
                                 </li>
 
+                              {
+                              role ==="admin" && <>
                                 <li>
                                     <NavLink
                                         to="/dashboard/add_product"
@@ -177,6 +187,21 @@ const DashboardLayout = () => {
                                         </span>
                                     </NavLink>
                                 </li>
+                                <li>
+                                    <NavLink
+                                        to="/dashboard/manage_admin"
+                                        className={linkStyle}
+                                        data-tip="Manage Admin"
+                                    >
+
+                                        <MdEmojiPeople className="shrink-0 text-lg" />
+                                        <span className="is-drawer-close:hidden">
+                                            Manage Admin
+                                        </span>
+                                    </NavLink>
+                                </li>
+                                </>
+                              }
                             </ul>
                         </div>
 

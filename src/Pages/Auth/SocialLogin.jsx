@@ -45,7 +45,7 @@ displayName: result.user.displayName,
       type="button"
       onClick={handleGoogleSignIn}
       aria-label="Continue with Google"
-      className="h-11 w-11 rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center transition hover:bg-slate-50 hover:border-slate-300 active:scale-95 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+      className="h-11 w-11 cursor-pointer  rounded-full bg-white border border-slate-200 shadow-sm flex items-center justify-center transition hover:bg-slate-50 hover:border-slate-300 active:scale-95 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
     >
       <svg
         aria-hidden="true"

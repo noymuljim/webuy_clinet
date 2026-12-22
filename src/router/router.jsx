@@ -14,6 +14,8 @@ import AddProduct from "../Pages/Dashboard/BusinessOwner/AddProduct";
 import ManageProduct from "../Pages/Dashboard/BusinessOwner/ManageProduct";
 import Details from "../Pages/Details/Details";
 import CategoryProducts from "../Pages/CategoryProducts/CategoryProducts";
+import ManageAdmin from "../Pages/Dashboard/BusinessOwner/ManageAdmin";
+import AdminRoute from "../route/AdminRoute";
 export const router = createBrowserRouter([
 
   {
@@ -71,15 +73,21 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
+        
         Component: DashboardHome,
       },
       {
         path: 'add_product',
-        Component: AddProduct
+        element: <AdminRoute><AddProduct></AddProduct></AdminRoute> 
+      //  Component: AddProduct
       },
       {
         path: 'manage_product',
         Component: ManageProduct
+      },
+      {
+        path: 'manage_admin',
+        Component: ManageAdmin
       },
     ]
   },

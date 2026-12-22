@@ -63,7 +63,7 @@ const CardItem = ({ product }) => {
                     </p>
                 </div>
 
-                <button className="btn w-full mt-2 bg-[#8fbb6d] hover:bg-[#65993c] text-white rounded-3xl">
+                <button className="btn w-full mt-2 bg-[#88c54e] hover:bg-[#469808] text-white rounded-3xl">
                     Select amount
                 </button>
             </div>

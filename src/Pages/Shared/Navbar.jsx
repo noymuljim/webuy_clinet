@@ -20,9 +20,7 @@ function Navbar() {
 
   const links = (
     <>
-      {/* <li>
-      <NavLink to="/dashboard">Dashboard</NavLink>
-    </li> */}
+     
       <li>
         <NavLink to="/about">About us</NavLink>
       </li>
@@ -78,7 +76,7 @@ function Navbar() {
 <div>
               {
                 user && <>
-                  <li><NavLink to="/dashboard/Add_product" className="btn bg-green-500 
+                  <li><NavLink to="/dashboard" className="btn bg-green-500 
 				rounded-full ">Dashboard</NavLink>
                   </li>
 

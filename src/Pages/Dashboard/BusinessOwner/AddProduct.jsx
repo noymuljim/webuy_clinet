@@ -5,6 +5,7 @@ import { useForm, useFieldArray } from "react-hook-form";
 import axios from "axios";
 import Swal from "sweetalert2";
 import { FaPlus, FaTrash } from "react-icons/fa";
+import { ImBin2 } from "react-icons/im";
 
 const categories = [
     "Special Offer",
@@ -137,8 +138,8 @@ const AddProduct = () => {
 
                 const oldPrice =
                     variant.oldPrice === "" ||
-                    variant.oldPrice === null ||
-                    variant.oldPrice === undefined
+                        variant.oldPrice === null ||
+                        variant.oldPrice === undefined
                         ? null
                         : Number(variant.oldPrice);
 
@@ -270,19 +271,17 @@ const AddProduct = () => {
     };
 
     return (
-        <section className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-slate-50/80 py-8 px-4 sm:px-6 lg:px-8 font-sans">
+        <section className="min-h-screen rounded-4xl bg-gradient-to-b from-slate-50 via-white to-slate-50/80 py-8 px-4 sm:px-6 lg:px-8 font-sans">
 
-            <div className="max-w-5xl mx-auto">
+            <div className="max-w-7xl mx-auto">
 
                 {/* Page Header */}
                 <div className="mb-6">
                     <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                        Add Grocery Product
+                        Add Product
                     </h1>
 
-                    <p className="text-sm text-slate-500 mt-1">
-                        Add your product, create pricing options, and select categories.
-                    </p>
+
                 </div>
 
                 {/* Main Form */}
@@ -325,7 +324,7 @@ const AddProduct = () => {
                                 <div className="flex flex-wrap justify-between items-center gap-3 mb-4">
                                     <div>
                                         <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
-                                            Product Pricing Options
+                                            Pricing Options
                                         </label>
 
                                         <p className="text-[11px] text-slate-400 mt-1">
@@ -336,7 +335,7 @@ const AddProduct = () => {
                                     <button
                                         type="button"
                                         onClick={handleAddVariant}
-                                        className="inline-flex items-center gap-2 px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-[#197838] border border-emerald-200 rounded-lg text-xs font-bold transition cursor-pointer"
+                                        className="inline-flex items-center gap-2 px-3.5 py-2 bg-[#88c54e] hover:bg-[#469808]  text-[#ffffff]  rounded-3xl text-xs font-bold transition cursor-pointer"
                                     >
                                         <FaPlus className="text-[10px]" />
                                         Add Variant
@@ -507,9 +506,7 @@ const AddProduct = () => {
                                     })}
                                 </div>
 
-                                <p className="text-[11px] text-slate-400 mt-3">
-                                    Example: 100g, 250g, 500g, 1kg, 1 piece, 6 pieces, or any option you want.
-                                </p>
+                                
                             </div>
 
                             {/* Product Categories */}
@@ -580,59 +577,48 @@ const AddProduct = () => {
                                 {/* Image Heading */}
                                 <div className="flex items-center justify-between">
                                     <label className="block text-xs font-semibold uppercase tracking-wider text-slate-600">
-                                        Product Photo & Preview
+                                        Product Preview
                                     </label>
 
-                                    <span className="text-[11px] text-slate-400">
-                                        Max 5 MB
-                                    </span>
                                 </div>
 
                                 {/* Image Preview */}
-                                <div className="relative w-full h-56 rounded-2xl border-2 border-dashed border-slate-300 bg-white flex flex-col items-center justify-center overflow-hidden p-3 transition hover:border-[#3DA25E]/70">
-                                    {previewUrl ? (
-                                        <>
-                                            <img
-                                                src={previewUrl}
-                                                alt="Selected product preview"
-                                                className="w-full h-full object-contain rounded-xl"
-                                            />
+                                <div className="w-full min-h-64 rounded-[2rem] bg-white p-3 shadow-sm border border-slate-100">
+                                    <div className="relative w-full min-h-60 rounded-[1.5rem] border-2 border-dashed border-slate-200 bg-slate-50/70 flex flex-col items-center justify-center overflow-hidden px-4 py-5">
 
-                                            <button
-                                                type="button"
-                                                onClick={handleClearPhoto}
-                                                className="absolute top-2.5 right-2.5 px-2.5 py-1 text-[11px] font-semibold bg-white/95 text-red-600 border border-slate-200 rounded-lg shadow-xs hover:bg-red-50 transition cursor-pointer"
-                                            >
-                                                Remove
-                                            </button>
-                                        </>
-                                    ) : (
-                                        <div className="text-center px-4">
-                                            <div className="w-11 h-11 mx-auto mb-2.5 rounded-full bg-emerald-50 text-[#3DA25E] flex items-center justify-center">
-                                                <svg
-                                                    className="w-5 h-5"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    strokeWidth="2"
-                                                    viewBox="0 0 24 24"
+                                        {previewUrl ? (
+                                            <>
+                                                <img
+                                                    src={previewUrl}
+                                                    alt="Selected product preview"
+                                                    className="w-full h-full object-contain rounded-xl"
+                                                />
+                                                <button
+                                                    type="button"
+                                                    onClick={handleClearPhoto}
+                                                    className="absolute top-3 right-3 h-10 w-10 flex items-center justify-center text-base bg-white text-red-600 border border-slate-200 rounded-full shadow-md hover:bg-red-50 transition cursor-pointer"
                                                 >
-                                                    <path
-                                                        strokeLinecap="round"
-                                                        strokeLinejoin="round"
-                                                        d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
-                                                    />
-                                                </svg>
+                                                    <ImBin2 />
+                                                </button>
+                                            </>
+                                        ) : (
+                                            <div className="text-center px-2">
+
+
+                                                <div className="w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-blue-50 to-blue-100 border border-white shadow-[0_8px_30px_rgba(59,130,246,0.15)] flex items-center justify-center text-blue-600">
+                                                    {/* Upload SVG */}
+                                                    <svg className="w-11 h-11" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 16V4m0 0L7 9m5-5l5 5M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4" />
+                                                    </svg>
+                                                </div>
+
+                                                <p className="text-sm text-slate-400 leading-5">
+                                                    upload a clear product image.
+                                                    <br /> PNG, JPG or WEBP.
+                                                </p>
                                             </div>
-
-                                            <p className="text-xs font-semibold text-slate-700">
-                                                Upload product photo
-                                            </p>
-
-                                            <p className="text-[11px] text-slate-400 mt-1">
-                                                PNG, JPG, or WEBP
-                                            </p>
-                                        </div>
-                                    )}
+                                        )}
+                                    </div>
                                 </div>
 
                                 {/* File Input */}
@@ -649,7 +635,7 @@ const AddProduct = () => {
                                                     "Image must be smaller than 5 MB",
                                             },
                                         })}
-                                        className="w-full text-xs text-slate-600 border border-slate-300 rounded-xl cursor-pointer bg-white file:mr-3 file:py-2.5 file:px-4 file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-[#197838] hover:file:bg-emerald-100 transition"
+                                        className="w-full text-xs text-slate-600 border border-slate-300 rounded-xl cursor-pointer bg-white file:mr-3 file:py-2.5 file:px-4 file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-[#13a0dc] hover:file:bg-blue-100 transition"
                                     />
 
                                     {errors.photo && (
@@ -734,7 +720,7 @@ const AddProduct = () => {
                                 <button
                                     type="submit"
                                     disabled={loading}
-                                    className="w-full py-3 px-6 bg-[#3DA25E] hover:bg-[#197838] active:scale-[0.99] text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
+                                    className="w-full py-3 px-6 bg-[#88c54e] hover:bg-[#469808] active:scale-[0.99] text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-sm transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center gap-2"
                                 >
                                     {loading ? (
                                         <>
@@ -742,7 +728,7 @@ const AddProduct = () => {
                                             <span>Uploading Product...</span>
                                         </>
                                     ) : (
-                                        <span>Publish Product</span>
+                                        <span>Publish</span>
                                     )}
                                 </button>
                             </div>
