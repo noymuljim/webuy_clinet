@@ -16,6 +16,8 @@ import Details from "../Pages/Details/Details";
 import CategoryProducts from "../Pages/CategoryProducts/CategoryProducts";
 import ManageAdmin from "../Pages/Dashboard/BusinessOwner/ManageAdmin";
 import AdminRoute from "../route/AdminRoute";
+import Checkout from "../Pages/Checkout/Checkout";
+import MyOrders from "../Pages/Dashboard/CustomerPages/MyOrders";
 export const router = createBrowserRouter([
 
   {
@@ -50,6 +52,10 @@ export const router = createBrowserRouter([
         path: "/category/:category",
         element: <CategoryProducts />
       },
+      {
+        path: '/checkout',
+        element: <PrivateRoute><Checkout></Checkout></PrivateRoute>
+      }
 
     ]
   },
@@ -73,21 +79,25 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
-        
+
         Component: DashboardHome,
       },
       {
         path: 'add_product',
-        element: <AdminRoute><AddProduct></AddProduct></AdminRoute> 
-      //  Component: AddProduct
+        element: <AdminRoute><AddProduct></AddProduct></AdminRoute>
+
       },
       {
         path: 'manage_product',
-        Component: ManageProduct
+        element: <AdminRoute><ManageProduct></ManageProduct></AdminRoute>
       },
       {
         path: 'manage_admin',
-        Component: ManageAdmin
+        element: <AdminRoute><ManageAdmin></ManageAdmin></AdminRoute>
+      },
+      {
+        path: 'my_orders',
+        Component: MyOrders
       },
     ]
   },

@@ -201,7 +201,24 @@ const DashboardLayout = () => {
                                     </NavLink>
                                 </li>
                                 </>
+
+
                               }
+
+                               <li>
+                                    <NavLink
+                                        to="/dashboard/my_orders"
+                                        className={linkStyle}
+                                        data-tip="Add product"
+                                    >
+                                        <IoMdAdd className="shrink-0 text-lg" />
+                                        <span className="is-drawer-close:hidden">
+                                           My Order
+                                        </span>
+                                    </NavLink>
+                                </li>
+
+                              
                             </ul>
                         </div>
 

@@ -56,16 +56,12 @@ const CartDrawer = ({
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-slate-200/80 px-5 py-4">
                     <div className="flex items-center gap-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-[#197838]">
-                            <FiShoppingBag className="h-4 w-4" />
-                        </div>
+                      
                         <div>
                             <h2 className="text-sm font-bold text-slate-900">
                                 Your Cart
                             </h2>
-                            <p className="text-xs text-slate-500">
-                                {items.length} {items.length === 1 ? "item" : "items"}
-                            </p>
+                         
                         </div>
                     </div>
 
@@ -189,7 +185,7 @@ const CartDrawer = ({
                         <Link
                             to="/checkout"
                             onClick={onClose}
-                            className="flex w-full items-center justify-center rounded-xl bg-[#197838] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#14632e]"
+                            className="flex w-full items-center justify-center rounded-xl bg-[#469808] hover:bg-black px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#14632e]"
                         >
                             Proceed to Checkout
                         </Link>

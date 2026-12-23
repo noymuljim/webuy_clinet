@@ -87,7 +87,7 @@ toast.success("Added to cart");
 
     return (
         <div className="min-h-screen bg-white">
-            <div className="max-w-7xl mr-[150px] mx-auto px-4 sm:px-6 py-6 md:py-10">
+            <div className="max-w-7xl mx-auto  md:mr-[150px] px-4 sm:px-6 py-6 md:py-10">
 
                 <NavLink
                     to="/"
@@ -296,7 +296,7 @@ toast.success("Added to cart");
                         <button
                             onClick={handleAddToCart}
                             disabled={!selectedVariant}
-                            className="w-full h-12 rounded-lg bg-[#88c54e] hover:bg-[#469808] text-white font-semibold text-sm transition disabled:bg-gray-300 disabled:cursor-not-allowed"
+                            className="w-full h-12 rounded-lg bg-[#469808] hover:bg-black text-white font-semibold text-sm transition disabled:bg-gray-300 disabled:cursor-not-allowed"
                         >
                             Add to Cart
                         </button>
