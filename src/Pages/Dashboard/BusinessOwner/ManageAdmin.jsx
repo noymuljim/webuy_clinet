@@ -17,25 +17,40 @@ const ManageAdmin = () => {
         }
     })
 
-    const handleManageAdmin = (user, role) => {
+   const handleManageAdmin = (user, role) => {
 
-        const roleInfo = { role: role }
+    Swal.fire({
+        title: "Are you sure?",
+        text: `Do you want to change ${user.displayName}'s role to ${role}?`,
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#197838",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, change role",
+        cancelButtonText: "Cancel"
+    }).then((result) => {
 
-        axiosSecure.patch(`/users/${user._id}/role`, roleInfo)
-            .then(res => {
-                if (res.data.modifiedCount) {
-                    refetch();
-                    Swal.fire({
-                        position: "top-end",
-                        icon: "success",
-                        title: `${user.displayName} marked as ${role}`,
-                        showConfirmButton: false,
-                        timer: 1500
-                    });
-                }
-            })
+        if (result.isConfirmed) {
 
-    }
+            const roleInfo = { role };
+
+            axiosSecure.patch(`/users/${user._id}/role`, roleInfo)
+                .then(res => {
+                    if (res.data.modifiedCount) {
+                        refetch();
+
+                        Swal.fire({
+                            position: "top-end",
+                            icon: "success",
+                            title: `${user.displayName} marked as ${role}`,
+                            showConfirmButton: false,
+                            timer: 1500
+                        });
+                    }
+                });
+        }
+    });
+};
 
     const handleMakeAdmin = (user) => {
         handleManageAdmin(user, 'admin')
@@ -109,7 +124,7 @@ const ManageAdmin = () => {
                             <th>User</th>
                             <th>Email</th>
                             <th>Role</th>
-                            <th>Admin Action</th>
+                            <th>Handle admin</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -145,12 +160,12 @@ const ManageAdmin = () => {
                                     {
                                         user.role === 'admin' ?
                                             <button onClick={() => handleRemoveAdmin(user)}
-                                                className='btn'>
-                                                <RxCrossCircled />
+                                                className='btn btn-sm px-10 rounded-2xl bg-[#88c54e] hover:bg-[#469808] text-white'>
+                                                 <TiTick />
                                             </button> :
                                             <button onClick={() => handleMakeAdmin(user)}
-                                                className='btn'>
-                                                <TiTick />
+                                                className='btn btn-sm px-10 rounded-2xl hover:bg-red-600 bg-black text-white'>
+                                               <RxCrossCircled />
 
                                             </button>
 

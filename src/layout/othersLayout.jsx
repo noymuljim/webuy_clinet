@@ -6,6 +6,7 @@ import StorefrontCart from "../Components/Cart/StorefrontCart";
 import { FaPhone } from "react-icons/fa";
 import { IoMailSharp } from "react-icons/io5";
 import { RiMapPin2Fill } from "react-icons/ri";
+import FloatingSocial from "../Components/FloatingSocial";
 
 const OthersLayout = () => {
     return (
@@ -44,8 +45,8 @@ const OthersLayout = () => {
                 </main>
             </div>
 
-            {/* Floating Cart Tab & Slide-Over Drawer */}
             <StorefrontCart />
+            <FloatingSocial />
         </div>
     );
 };

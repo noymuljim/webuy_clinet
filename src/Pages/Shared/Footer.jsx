@@ -97,13 +97,13 @@ const Footer = () => {
         </p>
 
         <a
-            href="tel:+8801400104505"
+            href="tel:+8801925837424"
             className={`group inline-flex w-fit items-center gap-3 text-slate-700 transition-colors hover:text-[#197838]`}
         >
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-[#197838] border border-emerald-200/70 transition-colors group-hover:bg-[#3DA25E] group-hover:text-white">
                 <FiPhone size={14} aria-hidden="true" />
             </span>
-            <span>+880 1400-104505</span>
+            <span>+88 01925-837424</span>
         </a>
 
         <a

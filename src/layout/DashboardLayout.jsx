@@ -1,7 +1,7 @@
 import { Link, NavLink, Outlet } from "react-router";
 import { IoMdAdd } from "react-icons/io";
 import { RiHomeSmile2Line } from "react-icons/ri";
-import { MdEmojiPeople, MdOutlineManageSearch } from "react-icons/md";
+import { MdEmojiPeople, MdOutlineManageSearch, MdOutlineShoppingCartCheckout } from "react-icons/md";
 import { FiBell, FiMessageSquare, FiLogOut } from "react-icons/fi";
 import logo from "../assets/slogo.png";
 import useRole from "../Hooks/useRole";
@@ -200,12 +200,27 @@ const DashboardLayout = () => {
                                         </span>
                                     </NavLink>
                                 </li>
+                                <li>
+                                    <NavLink
+                                        to="/dashboard/manage_all_orders"
+                                        className={linkStyle}
+                                        data-tip="Manage Admin"
+                                    >
+
+                                        <MdOutlineShoppingCartCheckout className="shrink-0 text-lg" />
+                                        <span className="is-drawer-close:hidden">
+                                            Manage all orders
+                                        </span>
+                                    </NavLink>
+                                </li>
                                 </>
 
 
                               }
 
-                               <li>
+                             {
+                                role==="user" && <>
+                                  <li>
                                     <NavLink
                                         to="/dashboard/my_orders"
                                         className={linkStyle}
@@ -217,6 +232,8 @@ const DashboardLayout = () => {
                                         </span>
                                     </NavLink>
                                 </li>
+                                </>
+                             }
 
                               
                             </ul>

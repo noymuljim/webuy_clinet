@@ -18,6 +18,7 @@ import ManageAdmin from "../Pages/Dashboard/BusinessOwner/ManageAdmin";
 import AdminRoute from "../route/AdminRoute";
 import Checkout from "../Pages/Checkout/Checkout";
 import MyOrders from "../Pages/Dashboard/CustomerPages/MyOrders";
+import ManageAllOrders from "../Pages/Dashboard/BusinessOwner/ManageAllOrders";
 export const router = createBrowserRouter([
 
   {
@@ -94,6 +95,10 @@ export const router = createBrowserRouter([
       {
         path: 'manage_admin',
         element: <AdminRoute><ManageAdmin></ManageAdmin></AdminRoute>
+      },
+      {
+        path: 'manage_all_orders',
+        element: <AdminRoute><ManageAllOrders></ManageAllOrders></AdminRoute>
       },
       {
         path: 'my_orders',

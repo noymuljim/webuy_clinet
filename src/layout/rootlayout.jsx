@@ -6,6 +6,7 @@ import StorefrontCart from "../Components/Cart/StorefrontCart";
 import { RiMapPin2Fill } from "react-icons/ri";
 import { IoMailSharp } from "react-icons/io5";
 import { FaPhone } from "react-icons/fa";
+import FloatingSocial from "../Components/FloatingSocial";
 
 const RootLayout = () => {
     return (
@@ -17,13 +18,19 @@ const RootLayout = () => {
                 </div>
                 <div className="flex gap-4">
                     <div className="flex items-center gap-1">
-                        <IoMailSharp />
-                        <h1>Info@webuyltd.com</h1>
+                        <a
+                            href="mailto:Info@webuyltd.com"
+                            className="flex items-center gap-1"
+                        >
+                            <IoMailSharp />
+                            <span>Info@webuyltd.com</span>
+                        </a>
+
                     </div>
 
                     <div className="flex items-center gap-1">
                         <FaPhone className="rotate-90" />
-                        <h1>+8801925837424</h1>
+                        <h1>+88 01925837424</h1>
                     </div>
                 </div>
             </div>
@@ -44,8 +51,9 @@ const RootLayout = () => {
                 </main>
             </div>
 
-            {/* Floating Cart Tab & Slide-Over Drawer */}
+
             <StorefrontCart />
+            <FloatingSocial />
         </div>
     );
 };
