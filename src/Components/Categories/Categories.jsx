@@ -20,8 +20,8 @@ import { MdOutlineAddBusiness } from "react-icons/md";
 
 
 
-
-const categoryItems = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const categoryItems = [
     { name: "All product", icon: MdOutlineAddBusiness },
     { name: "Special Offer", icon: FiPercent },
     { name: "Combo", icon: FiLayers },

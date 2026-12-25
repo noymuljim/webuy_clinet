@@ -77,3 +77,17 @@ body {
     background: #3DA25E; /* green */
     opacity: 1;
 }
+@keyframes slideLeftRight {
+    0%, 100% {
+        transform: translateX(-4px);
+    }
+    50% {
+        transform: translateX(4px);
+    }
+}
+
+@layer utilities {
+    .animate-slide-x {
+        animation: slideLeftRight 1.6s ease-in-out infinite;
+    }
+}

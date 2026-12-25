@@ -10,47 +10,39 @@ import FloatingSocial from "../Components/FloatingSocial";
 
 const RootLayout = () => {
     return (
-        <div>
-            <div className="bg-[#3DA25E] text-white p-2 flex justify-between text-sm">
+        <div className="flex h-dvh flex-col pb-16 lg:pb-0">
+            {/* Top bar: hidden on mobile */}
+            <div className="hidden justify-between bg-[#3DA25E] p-2 text-sm text-white md:flex">
                 <div className="flex items-center gap-1">
                     <RiMapPin2Fill />
-                    <h1>Gulbadan Supermarket, Moulvibazar, Dhaka</h1>
+                    <span>Gulbadan Supermarket, Moulvibazar, Dhaka</span>
                 </div>
                 <div className="flex gap-4">
-                    <div className="flex items-center gap-1">
-                        <a
-                            href="mailto:Info@webuyltd.com"
-                            className="flex items-center gap-1"
-                        >
-                            <IoMailSharp />
-                            <span>Info@webuyltd.com</span>
-                        </a>
-
-                    </div>
-
-                    <div className="flex items-center gap-1">
+                    <a href="mailto:Info@webuyltd.com" className="flex items-center gap-1">
+                        <IoMailSharp />
+                        <span>Info@webuyltd.com</span>
+                    </a>
+                    <a href="tel:+8801925837424" className="flex items-center gap-1">
                         <FaPhone className="rotate-90" />
-                        <h1>+88 01925837424</h1>
-                    </div>
+                        <span>+880 1925-837424</span>
+                    </a>
                 </div>
             </div>
 
             <Navbar />
 
             {/* Main Layout */}
-            <div className="grid grid-cols-[1fr_6fr] gap-4">
-                {/* Categories Sidebar */}
-                <aside className="bg-white h-[calc(100vh-120px)] overflow-y-auto">
+            <div className="grid min-h-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] lg:grid-cols-[1fr_6fr] lg:gap-4">
+                {/* Sidebar: desktop only, mobile uses navbar drawer */}
+                <aside className="hidden overflow-y-auto bg-white lg:block">
                     <Categories />
                 </aside>
 
-                {/* Main Content */}
-                <main className="h-[calc(100vh-120px)] overflow-y-auto min-w-0 bg-orange-50">
+                <main className="min-w-0 overflow-y-auto bg-orange-50">
                     <Outlet />
                     <Footer />
                 </main>
             </div>
-
 
             <StorefrontCart />
             <FloatingSocial />
