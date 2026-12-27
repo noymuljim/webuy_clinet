@@ -3,20 +3,20 @@ import fbg from "../../assets/fbg.jpeg";
 import cod from "../../assets/cod.png";
 import { FaFacebookF, FaWhatsapp } from "react-icons/fa";
 import { FiMapPin, FiPhone, FiMail,  FiChevronRight } from "react-icons/fi";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 
 const quickLinks = [
   { label: "Store", to: "/store" },
   { label: "My Account", to: "/my-account" },
   { label: "About us", to: "/about" },
-  { label: "Contact us", to: "/contact" },
+  { label: "Contact us", to: "/#contact" },
 ];
 
 const usefulLinks = [
   { label: "Privacy", to: "/privacy" },
   { label: "Terms and conditions", to: "/terms" },
-  { label: "Return policy", to: "/return-policy" },
-  { label: "Order Cancellation", to: "/order-cancellation" },
+  { label: "Return policy", to: "/return_policy" },
+  { label: "Order Cancellation", to: "/cancel" },
   { label: "Shipping & delivery", to: "/shipping" },
 ];
 
@@ -37,14 +37,24 @@ const LinkList = ({ title, items }) => (
     <ul className="flex flex-col gap-2.5 text-sm">
       {items.map(({ label, to }) => (
         <li key={to}>
-          <NavLink to={to} className={navLinkClass}>
-            <FiChevronRight
-              size={14}
-              className="text-slate-400 transition-colors group-hover:text-[#3DA25E]"
-              aria-hidden="true"
-            />
-            <span>{label}</span>
-          </NavLink>
+         {(() => {
+  const content = (
+    <>
+      <FiChevronRight
+        size={14}
+        className="text-slate-400 transition-colors group-hover:text-[#3DA25E]"
+        aria-hidden="true"
+      />
+      <span>{label}</span>
+    </>
+  );
+
+  return to.includes("#") ? (
+    <Link to={to} className={linkClass}>{content}</Link>
+  ) : (
+    <NavLink to={to} className={navLinkClass}>{content}</NavLink>
+  );
+})()}
         </li>
       ))}
     </ul>

@@ -3,7 +3,6 @@ import rootlayout from "../layout/rootlayout";
 import Home from "../Pages/Home/Home";
 import othersLayout from "../layout/othersLayout";
 import About from "../Pages/About/About";
-import FAQ from "../Pages/FAQ/FAQ";
 import authLayout from "../layout/authLayout";
 import Login from "../Pages/Auth/Login";
 import Register from "../Pages/Auth/Register";
@@ -19,6 +18,11 @@ import AdminRoute from "../route/AdminRoute";
 import Checkout from "../Pages/Checkout/Checkout";
 import MyOrders from "../Pages/Dashboard/CustomerPages/MyOrders";
 import ManageAllOrders from "../Pages/Dashboard/BusinessOwner/ManageAllOrders";
+import Privacy from "../Pages/Extra/Privacy";
+import ReturnPolicy from "../Pages/Extra/ReturnPolicy";
+import ShippingDelivery from "../Pages/Extra/ShippingDelivery";
+import Terms from "../Pages/Extra/Terms";
+import CancelOrder from "../Pages/Extra/CancelOrder";
 export const router = createBrowserRouter([
 
   {
@@ -40,9 +44,26 @@ export const router = createBrowserRouter([
         path: '/about',
         element: <About></About>
       },
+     
       {
-        path: '/faq',
-        element: <FAQ></FAQ>
+        path: '/privacy',
+        element: <Privacy></Privacy>
+      },
+      {
+        path: '/return_policy',
+        element: <ReturnPolicy></ReturnPolicy>
+      },
+      {
+        path: '/terms',
+        element: <Terms></Terms>
+      },
+      {
+        path: '/cancel',
+        element: <CancelOrder></CancelOrder>
+      },
+      {
+        path: '/shipping',
+        element: <ShippingDelivery></ShippingDelivery>
       },
 
       {

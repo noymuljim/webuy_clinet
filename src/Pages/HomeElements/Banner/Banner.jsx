@@ -41,7 +41,7 @@ const Banner = () => {
                     <div className="flex w-full flex-col items-center gap-3 pt-1 sm:w-auto sm:flex-row">
                         <Link
                             to="/category/All%20product"
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#469808] hover:bg-black px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#197838]/20 transition hover:bg-[#14632e] active:scale-[0.99] sm:w-auto"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#469808] hover:bg-black px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-[#197838]/20 transition active:scale-[0.99] sm:w-auto"
                         >
                             <span>See All Items</span>
                             <FiArrowRight className="h-4 w-4" />
@@ -49,7 +49,7 @@ const Banner = () => {
 
                         <Link
                             to="/category/Special%20Offer"
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-2xs transition hover:border-emerald-200 hover:bg-emerald-50/50 hover:text-[#197838] sm:w-auto"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white  px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-2xs transition hover:bg-yellow-300 hover:text-black sm:w-auto"
                         >
                             <span>Today's Offer</span>
                             <FiTag className="h-4 w-4 text-[#197838]" />

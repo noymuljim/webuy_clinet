@@ -1,7 +1,8 @@
 import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { useLoaderData } from "react-router";
-import cover from "../../../assets/coverage.jpeg"
+// import cover from "../../../assets/coverage.jpeg"
+import cover from "../../../assets/mapview.jpeg"
 const Coverage = () => {
     const loaderData = useLoaderData();
 
@@ -19,7 +20,7 @@ const Coverage = () => {
 
             <div className="flex flex-col md:flex-row gap-4 items-stretch">
                 {/* Image - 70% */}
-                <div className="w-full md:w-[70%] hidden md:block">
+                <div className="w-full md:w-[40%] hidden md:block">
                     <img
                         src={cover}
                         alt="Coverage area"
@@ -28,7 +29,7 @@ const Coverage = () => {
                 </div>
 
                 {/* Map - 30% */}
-                <div className="w-full md:w-[30%] h-[350px] md:h-auto">
+                <div className="w-full md:w-[60%] h-[350px] md:h-auto">
                     <MapContainer
                         className="w-full h-full rounded-xl"
                         center={position}
@@ -56,7 +57,7 @@ const Coverage = () => {
                                         href={`https://www.google.com/maps/dir/?api=1&destination=${center.latitude},${center.longitude}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="text-green-600 pt-3 font-medium animate-pulse"
+                                        className="text-red-600 pt-3 font-bold"
                                     >
                                         Get Directions
                                     </a>

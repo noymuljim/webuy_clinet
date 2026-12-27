@@ -1,12 +1,22 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import fimg from "../../../assets/fimg.jpeg";
 import { FaLocationArrow } from "react-icons/fa";
+import { useLocation } from "react-router";
 
 const WHATSAPP_NUMBER = "8801400104505";
 
 
 const Feedback = () => {
     const [message, setMessage] = useState("");
+
+    const sectionRef = useRef(null);
+    const { hash, key } = useLocation();
+
+    useEffect(() => {
+        if (hash === "#contact") {
+            sectionRef.current?.scrollIntoView({ behavior: "smooth" });
+        }
+    }, [hash, key]);
 
     const handleWhatsAppRedirect = (e) => {
         e.preventDefault();
@@ -21,7 +31,7 @@ const Feedback = () => {
     return (
         <div className="flex items-center bg-[#9DCB7B]">
             {/* left */}
-            <div className="flex-2 p-10">
+            <div className="flex-1 p-10">
                 <h1 className="text-2xl mb-5 sm:text-3xl lg:text-4xl font-bold text-slate-900 leading-tight tracking-tight max-w-xl">
                     We provide great on time services to our valuable customers.
                 </h1>
@@ -31,20 +41,22 @@ const Feedback = () => {
 
                 <form
                     onSubmit={handleWhatsAppRedirect}
-                    className="mt-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 max-w-lg"
+                    className="mt-5  sm:flex-row items-stretch sm:items-center gap-2.5 max-w-lg"
                 >
-                    <input
-                        type="text"
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        placeholder="Write your message..."
-                        className="flex-1 px-4 py-2.5 text-sm text-slate-800 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-[#197838]"
-                    />
+                    
+<textarea
+    value={message}
+    onChange={(e) => setMessage(e.target.value)}
+    placeholder="Write your message..."
+    rows={5}
+    className="flex-1 w-full h-36 px-4 py-3 text-sm text-slate-800 bg-white border border-slate-300 rounded-lg resize-none overflow-y-auto focus:outline-none focus:border-[#197838] focus:ring-2 focus:ring-green-100"
+/>
+
                     <button
                         type="submit"
-                        className="btn bg-[#197838] hover:bg-[#3DA25E] text-white border-none rounded-full"
+                        className="btn w-full mt-5 bg-[#197838] hover:bg-black text-white border-none rounded-full"
                     >
-                        Submit<FaLocationArrow/>
+                        Submit<FaLocationArrow />
 
 
                     </button>
@@ -55,7 +67,9 @@ const Feedback = () => {
             <div className="flex-1 hidden md:block">
                 <img src={fimg} alt="" />
             </div>
+            <div ref={sectionRef} id="contact" className="flex items-center bg-[#9DCB7B] scroll-mt-20"></div>
         </div>
+        
     );
 };
 

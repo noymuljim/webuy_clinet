@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
-import { FiGrid, FiHelpCircle, FiHome, FiLogOut, FiMenu, FiSearch, FiUser, FiX } from "react-icons/fi";
+import { FiGrid, FiHome, FiLogOut, FiMenu, FiSearch, FiUser, FiX } from "react-icons/fi";
 import Logo from "../../assets/logo.png";
 import userL from "../../assets/user.png";
 import useAuth from "../../Hooks/useAuth";
@@ -24,7 +24,6 @@ function Navbar() {
         <>
             {user && <NavLink to="/dashboard" className={linkClass}>Dashboard</NavLink>}
             <NavLink to="/about" className={linkClass}>About us</NavLink>
-            <NavLink to="/faq" className={linkClass}>FAQ</NavLink>
         </>
     );
 
@@ -63,12 +62,12 @@ function Navbar() {
                                 alt="Profile"
                                 className="h-9 w-9 rounded-full border border-slate-200 object-cover"
                             />
-                            <button onClick={handleLogout} className="btn btn-sm btn-outline hidden lg:inline-flex">
+                            <button onClick={handleLogout} className="btn btn-sm bg-[#469808] hover:bg-black text-white btn-outline hidden lg:inline-flex">
                                 Log Out
                             </button>
                         </>
                     ) : (
-                        <Link to="/login" className="btn btn-sm border-none bg-[#197838] text-white">
+                        <Link to="/login" className="btn btn-sm border-none bg-[#469808] hover:bg-black text-white">
                             Log in
                         </Link>
                     )}
@@ -127,9 +126,7 @@ function Navbar() {
                     <h2 className="mt-6 font-bold text-slate-600">Quick Links</h2>
                     <span className="mt-1 block h-0.5 w-8 bg-orange-400" />
                     <div className="mt-3 rounded-xl bg-slate-100 px-4 py-1 text-sm text-slate-800">
-                        <Link to="/faq" className="flex items-center gap-3 py-2.5">
-                            <FiHelpCircle size={20} /> Faqs
-                        </Link>
+                       
                         <Link to="/about" className="flex items-center gap-3 py-2.5">
                             <FiUser size={20} /> About Us
                         </Link>
@@ -140,7 +137,7 @@ function Navbar() {
                                     handleLogout();
                                     closeMenu();
                                 }}
-                                className="flex w-full bg-black text-white items-center gap-3 py-2.5 px-2 rounded-xl"
+                                className="flex w-full bg-[#469808] hover:bg-black text-white items-center gap-3 py-2.5 px-2 rounded-xl"
                             >
                                 <FiLogOut size={20} /> Log Out
                             </button>

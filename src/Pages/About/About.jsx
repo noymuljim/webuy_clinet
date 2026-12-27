@@ -5,16 +5,16 @@ import {
   FaLeaf, 
   FaShieldAlt, 
   FaTruck, 
-  FaArrowRight 
+ 
 } from 'react-icons/fa';
 import { HiSparkles } from 'react-icons/hi2';
+import { Link } from 'react-router';
 
 const About = () => {
   const stats = [
     { label: 'Time Saved', value: '90%', description: 'Compared to traditional market visits' },
     { label: 'Average Savings', value: '15%', description: 'On your monthly grocery budget' },
     { label: 'Organic & Fresh', value: '100%', description: 'Sourced directly from trusted farms' },
-    { label: 'Happy Families', value: '10K+', description: 'Relying on us for monthly essentials' },
   ];
 
   const values = [
@@ -65,21 +65,17 @@ const About = () => {
           </p>
 
           <div className="flex flex-wrap justify-center gap-4">
-            <button className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-8 py-3.5 rounded-full transition-all shadow-lg shadow-amber-400/20 cursor-pointer">
-              <FaShoppingBag className="w-4 h-4" />
-              <span>Explore Popular Products</span>
-            </button>
-            <button className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-8 py-3.5 rounded-full transition-all backdrop-blur-sm cursor-pointer">
-              <span>How It Works</span>
-              <FaArrowRight className="w-3.5 h-3.5" />
-            </button>
+          <Link to="/" className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-8 py-3.5 rounded-full transition-all shadow-lg shadow-amber-400/20 cursor-pointer">
+        <FaShoppingBag className="w-4 h-4" />  Explore Popular Products  </Link>
+           
+           
           </div>
         </div>
       </section>
 
       {/* Stats Strip */}
       <section className="max-w-6xl mx-auto px-6 -mt-12 relative z-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {stats.map((stat, idx) => (
             <div 
               key={idx} 
@@ -191,9 +187,8 @@ const About = () => {
           <p className="text-emerald-100 max-w-xl mx-auto mb-8 text-lg">
             Join thousands of smart shoppers enjoying fresh groceries delivered straight to their door.
           </p>
-          <button className="bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-8 py-4 rounded-full transition-all shadow-lg cursor-pointer">
-            Start Shopping Now
-          </button>
+           <Link to="/" className="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-emerald-950 font-bold px-8 py-3.5 rounded-full transition-all shadow-lg shadow-amber-400/20 cursor-pointer">
+        <FaShoppingBag className="w-4 h-4" /> Start shopping now  </Link>
         </div>
       </section>
     </div>
