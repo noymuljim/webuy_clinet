@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
-import { FiGrid, FiHome, FiLogOut, FiMenu, FiSearch, FiUser, FiX } from "react-icons/fi";
+import { FiGrid, FiHome, FiLogOut, FiMenu, FiUser, FiX } from "react-icons/fi";
 import Logo from "../../assets/logo.png";
 import userL from "../../assets/user.png";
 import useAuth from "../../Hooks/useAuth";
 import { categoryItems } from "../../Components/Categories/Categories";
+import SearchBox from "../../Components/Search/SearchBox";
 
 const linkClass = ({ isActive }) =>
     `rounded-lg px-3 py-2 text-sm font-medium transition ${
@@ -27,13 +28,6 @@ function Navbar() {
         </>
     );
 
-    const search = (
-        <label className="flex w-full items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-2 focus-within:border-[#3DA25E]">
-            <FiSearch className="shrink-0 text-slate-400" />
-            <input type="search" placeholder="Search products" className="w-full bg-transparent text-sm outline-none" />
-        </label>
-    );
-
     return (
         <header className="border-b border-slate-200 bg-white">
             <div className="flex items-center gap-3 px-3 py-2 lg:px-6">
@@ -50,7 +44,9 @@ function Navbar() {
                     <img src={Logo} alt="WeBuy Logo" className="h-9 w-auto lg:h-12" />
                 </Link>
 
-                <div className="mx-auto hidden w-full max-w-lg md:block">{search}</div>
+                <div className="mx-auto hidden w-full max-w-lg md:block">
+                    <SearchBox />
+                </div>
 
                 <div className="ml-auto flex items-center gap-2 md:ml-0">
                     <nav className="hidden items-center gap-1 lg:flex">{links}</nav>
@@ -75,7 +71,9 @@ function Navbar() {
             </div>
 
             {/* Mobile search */}
-            <div className="px-3 pb-2 md:hidden">{search}</div>
+            <div className="px-3 pb-2 md:hidden">
+                <SearchBox />
+            </div>
 
             {/* Mobile drawer */}
             <div className={`fixed inset-0 z-50 transition-[visibility] duration-300 lg:hidden ${menuOpen ? "visible" : "invisible"}`}>
@@ -126,7 +124,6 @@ function Navbar() {
                     <h2 className="mt-6 font-bold text-slate-600">Quick Links</h2>
                     <span className="mt-1 block h-0.5 w-8 bg-orange-400" />
                     <div className="mt-3 rounded-xl bg-slate-100 px-4 py-1 text-sm text-slate-800">
-                       
                         <Link to="/about" className="flex items-center gap-3 py-2.5">
                             <FiUser size={20} /> About Us
                         </Link>
@@ -145,6 +142,7 @@ function Navbar() {
                     </div>
                 </aside>
             </div>
+
             {/* Bottom bar: mobile only */}
             <nav className="fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-2 bg-orange-400 text-[11px] font-medium uppercase text-white lg:hidden">
                 <Link to="/" className="flex flex-col items-center justify-center gap-1">
@@ -153,7 +151,6 @@ function Navbar() {
                 <button type="button" onClick={() => setMenuOpen(true)} className="flex flex-col items-center justify-center gap-1 uppercase">
                     <FiGrid size={20} /> Category
                 </button>
-               
             </nav>
         </header>
     );

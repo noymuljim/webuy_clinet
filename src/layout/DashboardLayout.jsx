@@ -1,7 +1,7 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router";
 import { IoMdAdd } from "react-icons/io";
 import { RiHomeSmile2Line } from "react-icons/ri";
-import { MdEmojiPeople, MdOutlineManageSearch, MdOutlineShoppingCartCheckout } from "react-icons/md";
+import { MdEmojiPeople, MdOutlineManageSearch, MdOutlineShoppingCartCheckout, MdViewComfy } from "react-icons/md";
 import logo from "../assets/slogo.png";
 import useRole from "../Hooks/useRole";
 import useAuth from "../Hooks/useAuth";
@@ -9,7 +9,7 @@ import FloatingSocial from "../Components/FloatingSocial";
 import { useState } from "react";
 import { categoryItems } from "../Components/Categories/Categories";
 import {
-    FiBell, FiMessageSquare, FiLogOut, FiHome, FiGrid, FiX,
+    FiBell, FiLogOut, FiHome, FiGrid, FiX,
     FiHelpCircle, FiUser,
 } from "react-icons/fi";
 import userL from "../assets/user.png";
@@ -80,8 +80,8 @@ const DashboardLayout = () => {
                             </label>
 
                             <div>
-                                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-none">
-                                    Dashboard
+                                <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 leading-none capitalize">
+                                    {role ? `${role} Dashboard` : "Dashboard"}
                                 </h1>
 
                             </div>
@@ -89,13 +89,7 @@ const DashboardLayout = () => {
 
                         {/* Right Header Actions & Profile */}
                         <div className="flex items-center gap-3">
-                            <button
-                                type="button"
-                                aria-label="Messages"
-                                className="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-slate-200/70 text-slate-600 hover:text-slate-900 shadow-2xs transition cursor-pointer"
-                            >
-                                <FiMessageSquare size={17} />
-                            </button>
+                          
 
                             <button
                                 type="button"
@@ -173,7 +167,20 @@ const DashboardLayout = () => {
                                     >
                                         <RiHomeSmile2Line className="shrink-0 text-lg" />
                                         <span className="is-drawer-close:hidden">
-                                            Landing page
+                                            Back to store
+                                        </span>
+                                    </NavLink>
+                                </li>
+                                <li>
+                                    <NavLink
+                                        to="/dashboard"
+                                        end
+                                        className={linkStyle}
+                                        data-tip="Overview"
+                                    >
+                                        <MdViewComfy className="shrink-0 text-lg" />
+                                        <span className="is-drawer-close:hidden">
+                                           Overview
                                         </span>
                                     </NavLink>
                                 </li>

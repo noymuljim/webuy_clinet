@@ -1,5 +1,5 @@
 
-import { NavLink, useParams } from "react-router";
+import {  NavLink, useNavigate, useParams } from "react-router";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -9,7 +9,8 @@ import { toast } from "react-toastify";
 const Details = () => {
     const { id } = useParams();
     const axiosSecure = useAxiosSecure();
-const { addToCart } = useCart();
+    const { addToCart } = useCart();
+    const navigate = useNavigate();
 
     const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
     const [quantity, setQuantity] = useState(1);
@@ -65,25 +66,41 @@ const { addToCart } = useCart();
         ? Math.round(((oldPrice - unitPrice) / oldPrice) * 100)
         : 0;
 
-  const handleAddToCart = () => {
-    if (!selectedVariant) return;
+    const handleAddToCart = () => {
+        if (!selectedVariant) return;
 
-    addToCart({
-        id: `${product._id}-${selectedVariant.label}`,
-        productId: product._id,
-        name: product.name,
-        photo: product.photo,
-        label: selectedVariant.label,
-        price: unitPrice,
-        oldPrice: oldPrice || null,
-        quantity,
-    });
+        addToCart({
+            id: `${product._id}-${selectedVariant.label}`,
+            productId: product._id,
+            name: product.name,
+            photo: product.photo,
+            label: selectedVariant.label,
+            price: unitPrice,
+            oldPrice: oldPrice || null,
+            quantity,
+        });
 
-    setQuantity(1);
-toast.success("Added to cart");
-   
-};
+        setQuantity(1);
+        toast.success("Added to cart");
 
+    };
+    const handleBuyNow = () => {
+        if (!selectedVariant) return;
+
+        navigate("/checkout", {
+            state: {
+                buyNowItem: {
+                    id: `${product._id}-${selectedVariant.label}`,
+                    productId: product._id,
+                    name: product.name,
+                    photo: product.photo,
+                    label: selectedVariant.label,
+                    price: unitPrice,
+                    quantity,
+                },
+            },
+        });
+    };
 
     return (
         <div className="min-h-screen bg-white">
@@ -110,7 +127,7 @@ toast.success("Added to cart");
                     </div>
 
                     {/* Product Information */}
-                    <div className="space-y-6">
+                    <div className="space-y-2">
 
                         {/* Name and Category */}
                         <div>
@@ -148,95 +165,92 @@ toast.success("Added to cart");
                         <div className="border-t border-gray-100" />
 
                         {/* Variant Selection */}
-                      
+
                         {variants.length > 0 && (
-    <div className="space-y-3">
-        <div className="flex items-center justify-between">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Choose amount
-            </h2>
-            <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
-                {variants.length} {variants.length === 1 ? "option" : "options"}
-            </span>
-        </div>
-
-        <div
-            role="radiogroup"
-            aria-label="Product amount options"
-            className="grid grid-cols-1 gap-2.5 sm:grid-cols-2"
-        >
-            {variants.map((variant, index) => {
-                const isSelected = selectedVariantIndex === index;
-                const variantPrice = Number(variant.price || 0);
-                const variantOldPrice = Number(variant.oldPrice || 0);
-                const variantHasDiscount =
-                    variantOldPrice > variantPrice && variantPrice > 0;
-                const discountPercent = variantHasDiscount
-                    ? Math.round(((variantOldPrice - variantPrice) / variantOldPrice) * 100)
-                    : 0;
-
-                return (
-                    <button
-                        key={index}
-                        type="button"
-                        role="radio"
-                        aria-checked={isSelected}
-                        onClick={() => setSelectedVariantIndex(index)}
-                        className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all active:scale-[0.99] ${
-                            isSelected
-                                ? "border-[#197838]   shadow-[0_6px_20px_-10px_rgba(25,120,56,0.45)] ring-1 ring-[#197838]/25"
-                                : "border-slate-200/90 bg-white hover:border-slate-300 hover:bg-slate-50/60"
-                        }`}
-                    >
-                        <div className="flex min-w-0 items-center gap-3">
-                            <span
-                                className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                                    isSelected
-                                        ? "border-[#197838] bg-[#197838]"
-                                        : "border-slate-300 bg-white group-hover:border-slate-400"
-                                }`}
-                            >
-                                {isSelected && (
-                                    <span className="h-1.5 w-1.5 rounded-full bg-white" />
-                                )}
-                            </span>
-
-                            <div className="min-w-0">
-                                <div className="flex items-center gap-2">
-                                    <span
-                                        className={`truncate text-sm font-semibold ${
-                                            isSelected ? "text-[#14632e]" : "text-slate-800"
-                                        }`}
-                                    >
-                                        {variant.label}
+                            <div className="space-y-2">
+                                <div className="flex items-center justify-between">
+                                    <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                                        Choose amount
+                                    </h2>
+                                    <span className="rounded-full bg-slate-100 px-2.5 text-[11px] font-medium text-slate-600">
+                                        {variants.length} {variants.length === 1 ? "option" : "options"}
                                     </span>
-
-                                    {variantHasDiscount && (
-                                        <span className="shrink-0 rounded-md bg-emerald-600/10 px-1.5 py-0.5 text-[10px] font-bold text-[#197838]">
-                                            -{discountPercent}%
-                                        </span>
-                                    )}
                                 </div>
-                            
-                            </div>
-                        </div>
 
-                        <div className="shrink-0 text-right">
-                            <span className="block text-sm font-bold text-slate-900">
-                                ৳{variantPrice.toLocaleString("en-BD")}
-                            </span>
-                            {variantHasDiscount && (
-                                <span className="block text-[11px] text-red-500 line-through">
-                                    ৳{variantOldPrice.toLocaleString("en-BD")}
-                                </span>
-                            )}
-                        </div>
-                    </button>
-                );
-            })}
-        </div>
-    </div>
-)}
+                                <div
+                                    role="radiogroup"
+                                    aria-label="Product amount options"
+                                    className="grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+                                >
+                                    {variants.map((variant, index) => {
+                                        const isSelected = selectedVariantIndex === index;
+                                        const variantPrice = Number(variant.price || 0);
+                                        const variantOldPrice = Number(variant.oldPrice || 0);
+                                        const variantHasDiscount =
+                                            variantOldPrice > variantPrice && variantPrice > 0;
+                                        const discountPercent = variantHasDiscount
+                                            ? Math.round(((variantOldPrice - variantPrice) / variantOldPrice) * 100)
+                                            : 0;
+
+                                        return (
+                                            <button
+                                                key={index}
+                                                type="button"
+                                                role="radio"
+                                                aria-checked={isSelected}
+                                                onClick={() => setSelectedVariantIndex(index)}
+                                                className={`group relative flex cursor-pointer items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-all active:scale-[0.99] ${isSelected
+                                                    ? "border-[#197838]   shadow-[0_6px_20px_-10px_rgba(25,120,56,0.45)] ring-1 ring-[#197838]/25"
+                                                    : "border-slate-200/90 bg-white hover:border-slate-300 hover:bg-slate-50/60"
+                                                    }`}
+                                            >
+                                                <div className="flex min-w-0 items-center gap-3">
+                                                    <span
+                                                        className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${isSelected
+                                                            ? "border-[#197838] bg-[#197838]"
+                                                            : "border-slate-300 bg-white group-hover:border-slate-400"
+                                                            }`}
+                                                    >
+                                                        {isSelected && (
+                                                            <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                                                        )}
+                                                    </span>
+
+                                                    <div className="min-w-0">
+                                                        <div className="flex items-center gap-2">
+                                                            <span
+                                                                className={`truncate text-sm font-semibold ${isSelected ? "text-[#14632e]" : "text-slate-800"
+                                                                    }`}
+                                                            >
+                                                                {variant.label}
+                                                            </span>
+
+                                                            {variantHasDiscount && (
+                                                                <span className="shrink-0 rounded-md bg-emerald-600/10 px-1.5 py-0.5 text-[10px] font-bold text-[#197838]">
+                                                                    -{discountPercent}%
+                                                                </span>
+                                                            )}
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+
+                                                <div className="shrink-0 text-right">
+                                                    <span className="block text-sm font-bold text-slate-900">
+                                                        ৳{variantPrice.toLocaleString("en-BD")}
+                                                    </span>
+                                                    {variantHasDiscount && (
+                                                        <span className="block text-[11px] text-red-500 line-through">
+                                                            ৳{variantOldPrice.toLocaleString("en-BD")}
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+                            </div>
+                        )}
 
 
                         <div className="border-t border-gray-100" />
@@ -287,21 +301,36 @@ toast.success("Added to cart");
                                 </p>
                             </div>
 
+
                             <span className="text-xs text-gray-500">
                                 {quantity} × ৳{unitPrice.toLocaleString("en-BD")}
                             </span>
+
                         </div>
+                        <h1 className="badge">বিস্তারিত জানতে আমাদের WhatsApp অথবা Facebook পেজে যোগাযোগ করুন।</h1>
+
 
                         {/* Add to Cart */}
-                        <button
-                            onClick={handleAddToCart}
-                            disabled={!selectedVariant}
-                            className="w-full h-12 rounded-lg bg-[#469808] hover:bg-black text-white font-semibold text-sm transition disabled:bg-gray-300 disabled:cursor-not-allowed"
-                        >
-                            Add to Cart
-                        </button>
+                        <div className="flex gap-3">
+                            <button
+                                onClick={handleAddToCart}
+                                disabled={!selectedVariant}
+                                className="w-full h-12 rounded-full bg-[#469808] hover:bg-black text-white font-semibold text-sm transition disabled:bg-gray-300 disabled:cursor-not-allowed"
+                            >
+                                Add to Cart
+                            </button>
+                            <button
+                                type="button"
+                                onClick={handleBuyNow}
+                                disabled={!selectedVariant}
+                                className="w-full h-12 rounded-full bg-[#e9720a] hover:bg-black text-white font-semibold text-sm transition disabled:bg-gray-300 disabled:cursor-not-allowed"
+                            >
+                                Buy now
+                            </button>
 
-                       
+                        </div>
+
+
 
                     </div>
                 </div>

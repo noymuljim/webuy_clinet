@@ -59,7 +59,7 @@ const Dates = () => {
                     See All <FaArrowRight />
                 </NavLink>
             </div>
-            <img className="rounded-2xl mb-5" src={datesbanner} alt="" />
+            <img className="rounded-xl mb-5" src={datesbanner} alt="" />
 
             {products.length === 0 ? (
                 <p className="text-center text-gray-500">
