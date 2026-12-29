@@ -6,7 +6,7 @@ const CartTab = ({ itemCount = 0, subtotal = 0, onOpen }) => {
             type="button"
             onClick={onOpen}
             aria-label={`Open cart with ${itemCount} items`}
-            className="fixed right-0 top-1/2 z-40 flex w-[76px] -translate-y-1/2 cursor-pointer flex-col overflow-hidden rounded-l-2xl border border-r-0 border-slate-200/90 bg-white shadow-[-8px_12px_28px_-10px_rgba(15,23,42,0.22)] transition-all hover:w-[82px] active:scale-[0.98]"
+            className="fixed right-0 top-1/2 z-40 flex w-[56px] -translate-y-1/2 cursor-pointer flex-col overflow-hidden rounded-l-2xl border border-r-0 border-slate-200/90 bg-white shadow-[-8px_12px_28px_-10px_rgba(15,23,42,0.22)] transition-all hover:w-[62px] active:scale-[0.98]"
         >
             {/* Top accent block (matches screenshot) */}
             <div className="flex flex-col items-center justify-center gap-1 bg-[#21a9ee] px-2 py-3 text-white">

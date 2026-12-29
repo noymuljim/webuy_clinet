@@ -1,4 +1,4 @@
-import { createUserWithEmailAndPassword, GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile } from "firebase/auth";
+import { createUserWithEmailAndPassword, GoogleAuthProvider, isSignInWithEmailLink, onAuthStateChanged, sendSignInLinkToEmail, signInWithEmailAndPassword, signInWithEmailLink, signInWithPopup, signOut, updatePassword, updateProfile } from "firebase/auth";
 import { AuthContext } from "./AuthContext";
 import { auth } from "../firebase/firebase.init";
 import { useEffect, useState } from "react";
@@ -31,9 +31,18 @@ const AuthProvider = ({ children }) => {
     const updateUserProfile=(profile)=>{
         return updateProfile(auth.currentUser,profile)
     }
-    
+    //
+
+        const sendRegisterLink = (email) => sendSignInLinkToEmail(auth, email, {
+        url: `${window.location.origin}/finish-signup`,
+        handleCodeInApp: true,
+    });
+    const isEmailLink = () => isSignInWithEmailLink(auth, window.location.href);
+    const completeEmailLink = (email) => signInWithEmailLink(auth, email, window.location.href);
+    const setUserPassword = (password) => updatePassword(auth.currentUser, password);
     const authInfo = {
-        registerUser, SignInGoogle,LogOut,signInUser,user, loading,updateUserProfile
+        registerUser, SignInGoogle,LogOut,signInUser,user, loading,updateUserProfile,
+        sendRegisterLink, isEmailLink, completeEmailLink, setUserPassword,
     }
 
      useEffect(() => {

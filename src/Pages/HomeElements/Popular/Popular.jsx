@@ -44,7 +44,7 @@ const Popular = () => {
     return (
         <div className="max-w-7xl mx-auto px-4 py-10">
 
-            <div className="flex justify-between items-center mb-8">
+            <div className="flex max-w-6xl mx-auto justify-between items-center mb-8">
 
                 <div className="flex items-center gap-2.5">
                     <span className="w-2.5 h-6 rounded-full bg-[#3DA25E]" />

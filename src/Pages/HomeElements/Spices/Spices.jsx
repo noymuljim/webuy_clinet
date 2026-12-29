@@ -35,7 +35,7 @@ const Spices = () => {
     return (
         <section className="max-w-7xl mx-auto px-4 py-10 font-sans">
             {/* Section Header */}
-            <div className="flex justify-between items-center mb-6">
+            <div className="flex max-w-6xl mx-auto justify-between items-center mb-6">
                 <div className="flex items-center gap-2.5">
                     <span className="w-2.5 h-6 rounded-full bg-[#3DA25E]" />
                     <h1 className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
@@ -65,14 +65,14 @@ const Spices = () => {
 
                 {/* Right Products Slider with Background Image */}
                 <div className="relative min-w-0 rounded-2xl overflow-hidden border border-amber-900/10 p-5 sm:p-7 flex items-center">
-                   <img
-    src={spicebg}
-    alt=""
-    aria-hidden="true"
-    className="absolute inset-0 w-full h-full object-cover"
-/>
+                    <img
+                        src={spicebg}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover"
+                    />
 
-<div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/10"></div>
+                    <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/10"></div>
                     <div
                         aria-hidden="true"
                         className="absolute inset-0 bg-gradient-to-r from-amber-950/35 via-amber-900/20 to-amber-950/35"
@@ -128,7 +128,7 @@ const Spices = () => {
                                             to={`/details/${product._id}`}
                                             className="block group h-full"
                                         >
-                                              <CardItem product={product} />
+                                            <CardItem product={product} />
                                         </NavLink>
                                     </SwiperSlide>
                                 ))}

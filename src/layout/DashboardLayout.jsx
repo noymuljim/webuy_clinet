@@ -1,7 +1,7 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router";
 import { IoMdAdd } from "react-icons/io";
 import { RiHomeSmile2Line } from "react-icons/ri";
-import { MdEmojiPeople, MdOutlineManageSearch, MdOutlineShoppingCartCheckout, MdViewComfy } from "react-icons/md";
+import { MdEmojiPeople, MdOutlineArtTrack, MdOutlineManageSearch, MdOutlineShoppingCartCheckout, MdViewComfy } from "react-icons/md";
 import logo from "../assets/slogo.png";
 import useRole from "../Hooks/useRole";
 import useAuth from "../Hooks/useAuth";
@@ -9,7 +9,7 @@ import FloatingSocial from "../Components/FloatingSocial";
 import { useState } from "react";
 import { categoryItems } from "../Components/Categories/Categories";
 import {
-    FiBell, FiLogOut, FiHome, FiGrid, FiX,
+    FiLogOut, FiHome, FiGrid, FiX,
     FiHelpCircle, FiUser,
 } from "react-icons/fi";
 import userL from "../assets/user.png";
@@ -89,15 +89,9 @@ const DashboardLayout = () => {
 
                         {/* Right Header Actions & Profile */}
                         <div className="flex items-center gap-3">
-                          
 
-                            <button
-                                type="button"
-                                aria-label="Notifications"
-                                className="hidden sm:flex h-10 w-10 items-center justify-center rounded-xl bg-white border border-slate-200/70 text-slate-600 hover:text-slate-900 shadow-2xs transition cursor-pointer"
-                            >
-                                <FiBell size={17} />
-                            </button>
+
+
 
                             <div className="flex items-center gap-2.5 pl-1">
                                 <div className="h-10 w-10 rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center overflow-hidden shrink-0">
@@ -180,7 +174,7 @@ const DashboardLayout = () => {
                                     >
                                         <MdViewComfy className="shrink-0 text-lg" />
                                         <span className="is-drawer-close:hidden">
-                                           Overview
+                                            Overview
                                         </span>
                                     </NavLink>
                                 </li>
@@ -251,7 +245,7 @@ const DashboardLayout = () => {
                                                 className={linkStyle}
                                                 data-tip="Add product"
                                             >
-                                                <IoMdAdd className="shrink-0 text-lg" />
+                                                <MdOutlineArtTrack className="shrink-0 text-lg" />
                                                 <span className="is-drawer-close:hidden">
                                                     My Order
                                                 </span>
@@ -266,25 +260,15 @@ const DashboardLayout = () => {
 
                         {/* Bottom Profile & Logout Section (Matches Reference) */}
                         <div className="p-4 border-t border-slate-100 is-drawer-close:hidden">
-                            <div className="flex flex-col items-center text-center mb-4">
-                                <div className="h-12 w-12 rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center text-base font-bold text-[#197838] mb-2">
-                                    WB
-                                </div>
-                                <p className="text-sm font-bold text-slate-900">
-                                    WeBuy Admin
-                                </p>
-                                <p className="text-xs text-slate-400">
-                                    Store Manager
-                                </p>
-                            </div>
 
-                            <NavLink
-                                to="/"
-                                className="flex items-center justify-center gap-2 w-full py-2 text-xs font-semibold text-slate-500 hover:text-slate-900 transition"
+                            <button
+                                type="button"
+                                onClick={handleLogout}
+                                className="flex w-full bg-black text-white items-center gap-3 py-2.5 px-2 rounded-xl"
                             >
-                                <FiLogOut className="text-sm" />
+                                <FiLogOut />
                                 <span>Log Out</span>
-                            </NavLink>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -320,7 +304,7 @@ const DashboardLayout = () => {
                         }`}
                 >
                     {/* Greeting Card */}
-                    <div className="flex items-center gap-3 rounded-xl bg-orange-400 p-3 text-white">
+                    <div className="flex items-center gap-3 rounded-xl bg-[#197838] p-3 text-white">
                         <img
                             src={user?.photoURL || userL}
                             alt="Profile"
@@ -357,7 +341,7 @@ const DashboardLayout = () => {
                     {/* Quick Links */}
                     <div className="mt-auto pt-6">
                         <h2 className="font-bold text-slate-600">Quick Links</h2>
-                        <span className="mt-1 block h-0.5 w-8 bg-green-400" />
+                        <span className="mt-1 block h-0.5 w-8 bg-[#197838]" />
 
                         <div className="mt-3 rounded-xl bg-slate-100 px-4 py-1 text-sm text-slate-800">
 
@@ -395,7 +379,7 @@ const DashboardLayout = () => {
             </div>
 
             {/* Bottom bar: mobile only */}
-            <nav className="fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-2 bg-orange-400 text-[11px] font-medium uppercase text-white lg:hidden">
+            <nav className="fixed inset-x-0 bottom-0 z-40 grid h-16 grid-cols-2 bg-[#197838] text-[11px] font-medium uppercase text-white lg:hidden">
 
                 <Link
                     to="/"
