@@ -57,12 +57,12 @@ function Navbar() {
                                 alt="Profile"
                                 className="h-9 w-9 rounded-full border border-slate-200 object-cover"
                             />
-                            <button onClick={handleLogout} className="btn btn-sm bg-[#469808] hover:bg-black text-white btn-outline hidden lg:inline-flex">
+                            <button onClick={handleLogout} className="btn btn-sm rounded-full bg-[#469808] hover:bg-black text-white  hidden lg:inline-flex">
                                 Log Out
                             </button>
                         </>
                     ) : (
-                        <Link to="/login" className="btn btn-sm border-none bg-[#469808] hover:bg-black text-white">
+                        <Link to="/login" className="btn btn-sm border-none bg-[#469808] rounded-full hover:bg-black text-white">
                             Log in
                         </Link>
                     )}

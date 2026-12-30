@@ -2,7 +2,7 @@ import logo from "../../assets/slogo.png";
 import fbg from "../../assets/fbg.jpeg";
 import cod from "../../assets/cod.png";
 import { FaFacebookF, FaWhatsapp } from "react-icons/fa";
-import { FiMapPin, FiPhone, FiMail,  FiChevronRight } from "react-icons/fi";
+import { FiMapPin, FiPhone, FiMail, FiChevronRight } from "react-icons/fi";
 import { Link, NavLink } from "react-router";
 
 const quickLinks = [
@@ -37,24 +37,24 @@ const LinkList = ({ title, items }) => (
     <ul className="flex flex-col gap-2.5 text-sm">
       {items.map(({ label, to }) => (
         <li key={to}>
-         {(() => {
-  const content = (
-    <>
-      <FiChevronRight
-        size={14}
-        className="text-slate-400 transition-colors group-hover:text-[#3DA25E]"
-        aria-hidden="true"
-      />
-      <span>{label}</span>
-    </>
-  );
+          {(() => {
+            const content = (
+              <>
+                <FiChevronRight
+                  size={14}
+                  className="text-slate-400 transition-colors group-hover:text-[#3DA25E]"
+                  aria-hidden="true"
+                />
+                <span>{label}</span>
+              </>
+            );
 
-  return to.includes("#") ? (
-    <Link to={to} className={linkClass}>{content}</Link>
-  ) : (
-    <NavLink to={to} className={navLinkClass}>{content}</NavLink>
-  );
-})()}
+            return to.includes("#") ? (
+              <Link to={to} className={linkClass}>{content}</Link>
+            ) : (
+              <NavLink to={to} className={navLinkClass}>{content}</NavLink>
+            );
+          })()}
         </li>
       ))}
     </ul>
@@ -96,7 +96,7 @@ const Footer = () => {
                 We Buy Ltd.
               </h2>
               <span className="inline-block text-[11px] font-semibold ">
-               এক ক্লিকেই মাসের বাজার
+                এক ক্লিকেই মাসের বাজার
               </span>
             </div>
           </div>
@@ -178,7 +178,7 @@ const Footer = () => {
             Payment
           </h6>
           <div className="">
-          <img src={cod} alt="" />
+            <img src={cod} alt="" />
           </div>
         </div>
       </div>
@@ -187,9 +187,14 @@ const Footer = () => {
       <div className="relative z-10 bg-slate-950 border-t border-slate-800">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-6 py-4 text-xs sm:text-sm text-slate-300 sm:flex-row lg:px-10">
           <p>© {new Date().getFullYear()} We Buy Ltd. All rights reserved.</p>
-          <p className="text-slate-400">
-            Designed &amp; Developed by <span className="font-medium text-white">Jim</span>
-          </p>
+          <a
+            href="https://noymul-jim.web.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-400 hover:text-white transition-colors"
+          >
+            Designed &amp; Developed by <span className="font-medium text-white">Noymul Jim</span>
+          </a>
         </div>
       </div>
     </footer>

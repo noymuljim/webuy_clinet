@@ -12,23 +12,22 @@ const OthersLayout = () => {
     return (
         <div className="flex h-dvh flex-col pb-16 lg:pb-0">
             {/* Top bar: hidden on mobile */}
-            <div className="hidden justify-between bg-[#3DA25E] p-2 text-sm text-white md:flex">
+            <div className="hidden justify-between bg-[#14532D] p-2 text-sm text-white md:flex">
                 <div className="flex items-center gap-1">
-                    <RiMapPin2Fill />
+                    <RiMapPin2Fill className="text-green-400" />
                     <span>Gulbadan Supermarket, Moulvibazar, Dhaka</span>
                 </div>
                 <div className="flex gap-4">
                     <a href="mailto:Info@webuyltd.com" className="flex items-center gap-1">
-                        <IoMailSharp />
+                        <IoMailSharp  className="text-green-400"/>
                         <span>Info@webuyltd.com</span>
                     </a>
                     <a href="tel:+8801925837424" className="flex items-center gap-1">
-                        <FaPhone className="rotate-90" />
+                        <FaPhone className="rotate-90 text-green-400" />
                         <span>+880 1925-837424</span>
                     </a>
                 </div>
             </div>
-
             <Navbar />
 
             {/* Main Layout */}

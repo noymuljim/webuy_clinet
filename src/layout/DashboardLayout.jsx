@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet, useNavigate } from "react-router";
 import { IoMdAdd } from "react-icons/io";
-import { RiHomeSmile2Line } from "react-icons/ri";
+import { RiHomeSmile2Line, RiMapPin2Fill } from "react-icons/ri";
 import { MdEmojiPeople, MdOutlineArtTrack, MdOutlineManageSearch, MdOutlineShoppingCartCheckout, MdViewComfy } from "react-icons/md";
 import logo from "../assets/slogo.png";
 import useRole from "../Hooks/useRole";
@@ -13,6 +13,8 @@ import {
     FiHelpCircle, FiUser,
 } from "react-icons/fi";
 import userL from "../assets/user.png";
+import { FaPhone } from "react-icons/fa";
+import { IoMailSharp } from "react-icons/io5";
 const DashboardLayout = () => {
 
     const { user, LogOut } = useAuth();
@@ -46,6 +48,25 @@ const DashboardLayout = () => {
 
     return (
         <div className="min-h-screen bg-[#F3F5F8] text-slate-800 font-sans">
+
+            {/*  */}
+ <div className="hidden justify-between bg-[#14532D] p-2 text-sm text-white md:flex">
+                <div className="flex items-center gap-1">
+                    <RiMapPin2Fill className="text-green-400" />
+                    <span>Gulbadan Supermarket, Moulvibazar, Dhaka</span>
+                </div>
+                <div className="flex gap-4">
+                    <a href="mailto:Info@webuyltd.com" className="flex items-center gap-1">
+                        <IoMailSharp  className="text-green-400"/>
+                        <span>Info@webuyltd.com</span>
+                    </a>
+                    <a href="tel:+8801925837424" className="flex items-center gap-1">
+                        <FaPhone className="rotate-90 text-green-400" />
+                        <span>+880 1925-837424</span>
+                    </a>
+                </div>
+            </div>
+
             <div className="drawer lg:drawer-open">
                 <input
                     id="my-drawer-4"
